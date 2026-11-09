@@ -41,7 +41,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       assert.equal(r.status, 404, path);
       assert.match(await r.text(), /name="robots" content="noindex"/);
     }
-    for (const path of ['/robots.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf']) {
+    for (const path of ['/robots.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf', '/support/dwservice-windows-automatic.pdf']) {
       const r = await get(path);
       assert.equal(r.status, 200, path);
       if (path.endsWith('.pdf')) assert.match(r.headers.get('content-type'), /application\/pdf/);
@@ -53,6 +53,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
     assert.equal(new URL(oldGuide.headers.get('location'), origin).pathname, '/support/dwservice-windows.pdf');
     const docs = await (await get('/products/postiqo-publisher/docs/')).text();
     assert.match(docs, /href="\/support\/dwservice-windows\.pdf#page=1"/);
+    assert.match(docs, /href="\/support\/dwservice-windows-automatic\.pdf#page=1"/);
     assert.doesNotMatch(docs, /RustDesk|rustdesk/);
     assert.equal((await fetch(origin + '/', {method: 'HEAD'})).status, 200);
     assert.equal((await fetch(origin + '/', {method: 'POST'})).status, 405);

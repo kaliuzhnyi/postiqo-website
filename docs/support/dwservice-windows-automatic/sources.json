@@ -1,0 +1,32 @@
+{
+  "publisher_version": "v4.0.106",
+  "language": "en",
+  "source": "Postiqo Publisher repository UI rendered in Chromium; installation was not started. Sample account and workspace data only.",
+  "viewport": {
+    "width": 1440,
+    "height": 1250
+  },
+  "device_scale_factor": 2,
+  "button_box": [
+    34.0,
+    481.16,
+    332.06,
+    76
+  ],
+  "automatic_guide_box": [
+    382.06,
+    498.5,
+    341.59,
+    41.28
+  ],
+  "screenshots": [
+    {
+      "file": "01-about.png",
+      "sha256": "800fec848998d80058262976bcff8e5f12dbd6bbfc70d3d11996ce58d526be45"
+    },
+    {
+      "file": "02-support-options.png",
+      "sha256": "8c41bca7caf8b71f19c5a3f35e8ec46c19dec66b3cec971e7f347721ff66ac9d"
+    }
+  ]
+}
