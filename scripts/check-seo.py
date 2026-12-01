@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://postiqo.io'
 PUBLISHER = '/products/postiqo-publisher/'
 PUBLISHER_DOCS = PUBLISHER + 'docs/'
+PUBLISHER_TERMS = PUBLISHER + 'terms/'
 CARDS = '/products/postiqo-cards/'
 WEBSITE = '/products/postiqo-website/'
 LOCAL_PAGES = '/products/postiqo-pages/'
@@ -26,6 +27,7 @@ PAGES = {
     '/blog/': 'blog/index.html',
     PUBLISHER: 'products/postiqo-publisher/index.html',
     PUBLISHER_DOCS: 'products/postiqo-publisher/docs/index.html',
+    PUBLISHER_TERMS: 'products/postiqo-publisher/terms/index.html',
     CARDS: 'products/postiqo-cards/index.html',
     WEBSITE: 'products/postiqo-website/index.html',
     LOCAL_PAGES: 'products/postiqo-pages/index.html',
@@ -129,8 +131,8 @@ for route, filename in PAGES.items():
         breadcrumb = next(node for node in nodes if node.get('@type') == 'BreadcrumbList')
         trail = breadcrumb['itemListElement']
         expected = ['/', '/products/'] + ([route] if route != '/products/' else [])
-        if route == PUBLISHER_DOCS:
-            expected = ['/', '/products/', PUBLISHER, PUBLISHER_DOCS]
+        if route in (PUBLISHER_DOCS, PUBLISHER_TERMS):
+            expected = ['/', '/products/', PUBLISHER, route]
         assert [item['item'] for item in trail] == [ORIGIN + item for item in expected]
         assert [item['position'] for item in trail] == list(range(1, len(trail) + 1))
     if route in ('/', '/products/'):

@@ -23,7 +23,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert.ok(ready, log);
-    for (const path of ['/', '/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/', '/demo/', '/products/', '/products/postiqo-publisher/', '/products/postiqo-publisher/docs/', '/products/postiqo-cards/', '/products/postiqo-website/', '/products/postiqo-pages/', '/products/postiqo-cards/demo/', '/try/', '/download/']) {
+    for (const path of ['/', '/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/', '/demo/', '/products/', '/products/postiqo-publisher/', '/products/postiqo-publisher/docs/', '/products/postiqo-publisher/terms/', '/products/postiqo-cards/', '/products/postiqo-website/', '/products/postiqo-pages/', '/products/postiqo-cards/demo/', '/try/', '/download/']) {
       const r = await get(path);
       assert.equal(r.status, 200, path);
       assert.match(r.headers.get('content-type'), /text\/html/);
@@ -31,7 +31,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       const source = await readFile(new URL(path.slice(1) + 'index.html', root), 'utf8');
       assert.equal(await r.text(), source, path);
     }
-    for (const path of ['/tools', '/tools/index.html', '/tools/car-payment-calculator', '/tools/vin-decoder/index.html', '/demo', '/demo/index.html', '/products', '/products/index.html', '/try', '/download/index.html']) {
+    for (const path of ['/tools', '/tools/index.html', '/tools/car-payment-calculator', '/tools/vin-decoder/index.html', '/demo', '/demo/index.html', '/products', '/products/index.html', '/products/postiqo-publisher/terms', '/products/postiqo-publisher/terms/index.html', '/try', '/download/index.html']) {
       const r = await get(path + '?utm_source=check');
       assert.equal(r.status, 301, path);
       assert.match(r.headers.get('location'), /\/?\?utm_source=check$/);
@@ -41,7 +41,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       assert.equal(r.status, 404, path);
       assert.match(await r.text(), /name="robots" content="noindex"/);
     }
-    for (const path of ['/robots.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf', '/support/dwservice-windows-automatic.pdf']) {
+    for (const path of ['/robots.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/assets/css/publisher-terms.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf', '/support/dwservice-windows-automatic.pdf']) {
       const r = await get(path);
       assert.equal(r.status, 200, path);
       if (path.endsWith('.pdf')) assert.match(r.headers.get('content-type'), /application\/pdf/);
