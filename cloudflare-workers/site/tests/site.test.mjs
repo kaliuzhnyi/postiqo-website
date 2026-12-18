@@ -6,6 +6,40 @@ import {fileURLToPath} from 'node:url';
 const project = fileURLToPath(new URL('../', import.meta.url));
 const root = new URL('../../../', import.meta.url);
 
+async function checkProductMarkdown(get, path, slug, html, links) {
+  assert.ok(links.includes(`<${path}index.md>; rel="alternate"; type="text/markdown"`), path);
+  const r = await get(path + 'index.md');
+  assert.equal(r.status, 200, path);
+  assert.equal(r.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  const canonical = 'https://postiqo.io' + path;
+  // Wrangler dev rewrites the custom domain in response headers to localhost.
+  const headers = await readFile(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.ok(headers.includes(`Link: <${canonical}>; rel="canonical"`));
+  const local = new URL(path, r.url);
+  assert.ok([canonical, local.href].some(url => r.headers.get('link') === `<${url}>; rel="canonical"`));
+  const md = await r.text();
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const product = graph.find(node => node['@id'] === canonical + '#product');
+  assert.ok(md.startsWith('# ' + product.name + '\n'));
+  assert.ok(md.includes(product.description));
+  for (const item of product.featureList ?? []) assert.ok(md.includes('- ' + item));
+  assert.ok(md.includes(`](${canonical})`));
+  assert.ok(md.includes(`](https://postiqo.io/demo/?product=${slug})`));
+  assert.doesNotMatch(md, /<[^>]+>|undefined|the calculator above|Here are a few screenshots/);
+  const faq = html.split('id="faq"')[1].split('</section>')[0];
+  const questions = [...faq.matchAll(/<summary>(?:<h3>)?([^<]+)/g)].map(m => m[1].trim());
+  assert.deepEqual([...md.matchAll(/^### (.+)$/gm)].map(m => m[1]), questions);
+  const prices = /C\$[\d,]+/g;
+  assert.deepEqual(md.split('## Frequently asked questions')[1].match(prices), faq.match(prices));
+  for (const [, href] of md.matchAll(/\]\(([^)]+)\)/g)) {
+    const url = new URL(href);
+    assert.equal(url.origin, 'https://postiqo.io');
+    const target = await get(url.pathname + url.search);
+    assert.equal(target.status, 200, href);
+    if (url.hash) assert.ok((await target.text()).includes(`id="${url.hash.slice(1)}"`), href);
+  }
+}
+
 test('Cloudflare serves public routes and assets without exposing sources or stale articles', async () => {
   let log = '';
   const child = spawn(process.execPath, [fileURLToPath(new URL('../node_modules/wrangler/bin/wrangler.js', import.meta.url)), 'dev', '--local', '--port', '8894', '--ip', '127.0.0.1', '--show-interactive-dev-session=false'], {
@@ -30,20 +64,27 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
       const source = await readFile(new URL(path.slice(1) + 'index.html', root), 'utf8');
       assert.equal(await r.text(), source, path);
+      const slug = path.match(/^\/products\/postiqo-([a-z]+)\/$/)?.[1];
+      if (slug || path === '/' || path === '/products/') {
+        const links = r.headers.get('link');
+        assert.match(links, /<\/llms\.txt>; rel="describedby"/);
+        if (slug) await checkProductMarkdown(get, path, slug, source, links);
+      }
     }
     for (const path of ['/tools', '/tools/index.html', '/tools/car-payment-calculator', '/tools/vin-decoder/index.html', '/demo', '/demo/index.html', '/products', '/products/index.html', '/products/postiqo-publisher/terms', '/products/postiqo-publisher/terms/index.html', '/try', '/download/index.html']) {
       const r = await get(path + '?utm_source=check');
       assert.equal(r.status, 301, path);
       assert.match(r.headers.get('location'), /\/?\?utm_source=check$/);
     }
-    for (const path of ['/README.md', '/docs/blog/article-template.html', '/cloudflare-workers/content/seed/articles.json', '/.git/config', '/.env', '/forms/contact.php', '/blog/', '/sitemap.xml', '/missing-migration-check']) {
+    for (const path of ['/README.md', '/products/postiqo-cards/demo/index.md', '/products/postiqo-publisher/docs/index.md', '/docs/blog/article-template.html', '/cloudflare-workers/content/seed/articles.json', '/.git/config', '/.env', '/forms/contact.php', '/blog/', '/sitemap.xml', '/missing-migration-check']) {
       const r = await get(path);
       assert.equal(r.status, 404, path);
       assert.match(await r.text(), /name="robots" content="noindex"/);
     }
-    for (const path of ['/robots.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/assets/css/publisher-terms.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf', '/support/dwservice-windows-automatic.pdf']) {
+    for (const path of ['/robots.txt', '/llms.txt', '/site.webmanifest', '/assets/js/site.js', '/assets/js/vehicle-finance.mjs', '/assets/css/finance.css', '/assets/css/tool-help.css', '/assets/css/blog.css', '/assets/css/publisher-docs.css', '/assets/css/publisher-terms.css', '/public/og-home.png', '/products/postiqo-publisher/docs/postiqo-facebook-login-en.pdf', '/support/dwservice-windows.pdf', '/support/dwservice-windows-automatic.pdf']) {
       const r = await get(path);
       assert.equal(r.status, 200, path);
+      if (path === '/llms.txt') assert.equal(r.headers.get('content-type'), 'text/plain; charset=utf-8');
       if (path.endsWith('.pdf')) assert.match(r.headers.get('content-type'), /application\/pdf/);
       if (path.endsWith('.mjs')) assert.match(r.headers.get('content-type'), /javascript/);
       assert.deepEqual(Buffer.from(await r.arrayBuffer()), await readFile(new URL(path.slice(1), root)), path);

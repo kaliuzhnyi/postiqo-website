@@ -1,0 +1,44 @@
+# Postiqo
+
+> Postiqo helps car dealerships publish listings from their existing inventory, keep advertised prices current and take down ads when vehicles sell. It also builds websites for dealerships and local businesses.
+
+## Postiqo Publisher
+
+Publisher is a Windows app for car dealers. It imports vehicle details and photos from a compatible dealership website or inventory feed. Dealers can schedule Facebook Marketplace posts, share them with selected groups and set rules for price updates and sold listings. They can use AI to write descriptions or choose their own templates. Scheduled tasks require the app to stay open and online.
+
+- [Publisher overview and demos](https://postiqo.io/products/postiqo-publisher/)
+- [Publisher features and FAQ in Markdown](https://postiqo.io/products/postiqo-publisher/index.md)
+- [Description templates and branded PDF price sheets](https://postiqo.io/products/postiqo-publisher/#dealer-tools)
+- [Estimate staff time and listing costs for your inventory](https://postiqo.io/products/postiqo-publisher/#savings)
+
+## Publisher pricing and trial
+
+Prices for new customers are in Canadian dollars (CAD) per Facebook Marketplace account per month. For 1-4 accounts, each costs C$129. With 5+ accounts, every account costs C$119. A dealership with 2+ active Publisher accounts gets Craigslist publishing and Postiqo Digital Cards at no extra charge. Two accounts cost C$258 per month in total. Five accounts cost C$595 per month. Setup is included and there is no long-term contract.
+
+Dealers can import inventory and preview listings for free without signing in to Facebook. To publish, sign in to Facebook in Publisher and request a free 7-day trial. The trial starts when Postiqo activates it.
+
+- [Monthly prices, included features and account totals](https://postiqo.io/products/postiqo-publisher/#pricing)
+- [Download Publisher for Windows](https://postiqo.io/download/)
+- [Set up Publisher and request a trial](https://postiqo.io/try/)
+- [Facebook login and support guides](https://postiqo.io/products/postiqo-publisher/docs/)
+- [Subscription terms, billing and platform limits](https://postiqo.io/products/postiqo-publisher/terms/)
+
+## Other Postiqo products
+
+- [Postiqo Digital Cards](https://postiqo.io/products/postiqo-cards/) let buyers scan a QR code to see a vehicle's latest synced price, photos, specifications and dealer contacts. Cards requires at least two active Publisher subscriptions at the same dealership and is not sold separately.
+- [Postiqo Website](https://postiqo.io/products/postiqo-website/) connects a custom dealership site to an existing dealer management system (DMS) or compatible inventory source. Setup starts at C$3,499 plus C$299 per month for managed service. Complex or custom integrations are quoted separately. Publisher is optional.
+- [Postiqo Pages](https://postiqo.io/products/postiqo-pages/) offers landing pages and simple local business websites for a one-time fee starting at C$899. Hosting is free. Domain registration and renewal are billed separately at cost.
+
+## Product FAQs in Markdown
+
+- [Digital Cards access and inventory updates](https://postiqo.io/products/postiqo-cards/index.md)
+- [Website integrations and monthly service](https://postiqo.io/products/postiqo-website/index.md)
+- [Pages hosting and domain costs](https://postiqo.io/products/postiqo-pages/index.md)
+
+## More from Postiqo
+
+- [Compare all four products and prices](https://postiqo.io/products/#pricing)
+- [Request a personalized demo](https://postiqo.io/demo/)
+- [Free car payment calculator and VIN decoder](https://postiqo.io/tools/)
+- [Product articles and dealership stories](https://postiqo.io/blog/)
+- [Postiqo home and contact information](https://postiqo.io/)

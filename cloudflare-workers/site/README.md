@@ -33,6 +33,22 @@ or inventory binding. See [public tool contracts and checks](../../docs/public-t
 Directory addresses
 and index aliases have permanent canonical redirects; missing pages return 404.
 
+## Product discovery
+
+The public `/llms.txt` guide links to product pages, pricing, setup and support.
+Update it together with public offers and run `python ../../scripts/check-seo.py`
+to check prices, links and crawler access. The wildcard rule in `robots.txt`
+allows search crawlers, including new ones.
+
+The build generates an `index.md` for each of the four products from its public
+description, features and FAQ. Edit the product HTML and JSON-LD at the source.
+HTTP Link headers point to the guide and Markdown versions. Each Markdown
+response names the HTML page as canonical. Keep only canonical pages in the
+sitemap and refresh their `lastmod` after significant content or schema changes.
+Deploy the content Worker for sitemap changes without importing articles.
+
+## Cloudflare Builds
+
 Cloudflare Builds settings for `kaliuzhnyi/postiqo-website`:
 
 - Production branch: `master`

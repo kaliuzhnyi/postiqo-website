@@ -1,6 +1,7 @@
-import {cp, mkdir, readdir, rm, stat, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, readdir, rm, stat, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve, relative, sep} from 'node:path';
+import {productMarkdown} from './product-markdown.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -11,7 +12,7 @@ if (relative(project, output) !== 'dist') throw new Error('Unexpected output pat
 // content Worker; sources, drafts, credentials and legacy PHP never get uploaded.
 export const directories = ['assets', 'public', 'products', 'tools', 'demo', 'try', 'download', 'support'];
 export const files = [
-  'index.html', '404.html', 'robots.txt', 'site.webmanifest',
+  'index.html', '404.html', 'robots.txt', 'llms.txt', 'site.webmanifest',
   'service-details.html', 'starter-page.html', 'apple-touch-icon.png',
   'favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png',
   'favicon-48x48.png', 'favicon-96x96.png', 'postiqo-favicon-96.png',
@@ -31,13 +32,34 @@ for (const directory of directories) await check(resolve(root, directory));
 await rm(output, {recursive: true, force: true});
 await mkdir(output, {recursive: true});
 for (const path of [...directories, ...files]) await cp(resolve(root, path), resolve(output, path), {recursive: true});
-await writeFile(resolve(output, '_headers'), `/*
+const guide = '</llms.txt>; rel="describedby"; type="text/plain"';
+let headers = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
 /404.html
   X-Robots-Tag: noindex
-`);
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/
+  Link: ${guide}
+/products/
+  Link: ${guide}
+`;
+for (const slug of ['publisher', 'cards', 'website', 'pages']) {
+  const path = `/products/postiqo-${slug}/`;
+  const canonical = 'https://postiqo.io' + path;
+  const directory = resolve(output, path.slice(1));
+  const html = await readFile(resolve(directory, 'index.html'), 'utf8');
+  await writeFile(resolve(directory, 'index.md'), productMarkdown(html, canonical, slug));
+  headers += `${path}
+  Link: ${guide}, <${path}index.md>; rel="alternate"; type="text/markdown"
+${path}index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <${canonical}>; rel="canonical"
+`;
+}
+await writeFile(resolve(output, '_headers'), headers);
 // Explicit permanent redirects for directory indexes; query strings survive.
 const indexes = [];
 async function findIndexes(directory) {

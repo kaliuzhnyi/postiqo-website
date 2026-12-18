@@ -4,6 +4,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 import json
 import re
 import struct
@@ -17,6 +18,7 @@ PUBLISHER_TERMS = PUBLISHER + 'terms/'
 CARDS = '/products/postiqo-cards/'
 WEBSITE = '/products/postiqo-website/'
 LOCAL_PAGES = '/products/postiqo-pages/'
+PRODUCTS = (PUBLISHER, CARDS, WEBSITE, LOCAL_PAGES)
 DEMO = CARDS + 'demo/'
 PAGES = {
     '/': 'index.html',
@@ -57,7 +59,12 @@ def text(value):
     return ' '.join(unescape(re.sub('<[^>]+>', ' ', value)).split())
 
 
+def prices(value):
+    return set(re.findall(r'C\$\d+(?:,\d{3})*(?:\.\d+)?', value))
+
+
 parsed = {}
+products = {}
 all_titles, all_descriptions = [], []
 social_images = set()
 for route, filename in PAGES.items():
@@ -137,13 +144,22 @@ for route, filename in PAGES.items():
         assert [item['position'] for item in trail] == list(range(1, len(trail) + 1))
     if route in ('/', '/products/'):
         listing = next(node for node in nodes if node.get('@type') == 'ItemList')
-        assert [item['item']['url'] for item in listing['itemListElement']] == [ORIGIN + PUBLISHER, ORIGIN + CARDS, ORIGIN + WEBSITE, ORIGIN + LOCAL_PAGES]
+        items = [entry['item'] for entry in listing['itemListElement']]
+        assert [item['url'] for item in items] == [ORIGIN + path for path in PRODUCTS]
+        assert all(item['@id'] == item['url'] + '#product' and item['description'] for item in items)
         assert [item['position'] for item in listing['itemListElement']] == [1, 2, 3, 4]
         tiles = re.findall(r'<article class="product-tile [^"]+">(.*?)</article>', source, re.S)
         assert len(tiles) == 4, f'{filename}: incomplete product catalog'
         assert f'href="{LOCAL_PAGES}"' in tiles[-1] and 'C$899' in text(tiles[-1])
+    if route in PRODUCTS:
+        product = next(item for item in nodes if item.get('@id') == ORIGIN + route + '#product')
+        products[route] = product
+        webpage = next(item for item in nodes if item.get('@id') == ORIGIN + route + '#webpage')
+        assert product['mainEntityOfPage']['@id'] == webpage['@id']
+        assert webpage['mainEntity']['@id'] == product['@id']
+        assert product['audience']['audienceType']
     if route == LOCAL_PAGES:
-        service = next(item for item in nodes if item.get('@id') == ORIGIN + LOCAL_PAGES + '#product')
+        service = products[route]
         assert service['@type'] == 'Service' and service['url'] == ORIGIN + LOCAL_PAGES
         assert service['provider']['@id'] == ORIGIN + '/#organization'
         assert 'Starting at C$899 CAD' in service['description'] and 'Hosting is free.' in service['description']
@@ -156,7 +172,7 @@ for route, filename in PAGES.items():
         links = {attrs.get('href') for tag, attrs in page.elements if tag == 'a'}
         assert '/demo/?product=pages' in links
     if route == WEBSITE:
-        service = next(item for item in nodes if item.get('@id') == ORIGIN + WEBSITE + '#product')
+        service = products[route]
         assert service['@type'] == 'Service' and service['url'] == ORIGIN + WEBSITE
         assert service['provider']['@id'] == ORIGIN + '/#organization'
         assert 'C$3,499 CAD' in service['description'] and 'C$299 CAD per month' in service['description']
@@ -169,7 +185,7 @@ for route, filename in PAGES.items():
         links = {attrs.get('href') for tag, attrs in page.elements if tag == 'a'}
         assert '/demo/?product=website' in links
     if route == CARDS:
-        product = next(item for item in nodes if item.get('@id') == ORIGIN + CARDS + '#product')
+        assert product['alternateName'] == 'Postiqo Digital Cards'
         assert product['url'] == ORIGIN + CARDS
         assert 'two active Postiqo Publisher subscriptions' in product['conditionsOfAccess']
         assert 'not sold separately' in product['conditionsOfAccess']
@@ -177,7 +193,6 @@ for route, filename in PAGES.items():
         assert 'offers' not in product, 'Cards must not advertise a standalone free offer'
         assert 'aggregateRating' not in product and 'review' not in product
     if route == PUBLISHER:
-        product = next(item for item in nodes if item.get('@id') == ORIGIN + PUBLISHER + '#product')
         assert product['url'] == ORIGIN + PUBLISHER
         assert product['operatingSystem'] == 'Windows'
         assert [item['price'] for item in product['offers']] == ['129.00', '119.00']
@@ -187,10 +202,12 @@ for route, filename in PAGES.items():
         assert product['offers'][0]['eligibleQuantity']['maxValue'] == 4
         assert product['offers'][1]['eligibleQuantity']['minValue'] == 5
         for offer in product['offers']:
+            assert offer['seller']['@id'] == ORIGIN + '/#organization'
             assert offer['priceSpecification']['price'] == offer['price']
             assert offer['priceSpecification']['billingDuration'] == 'P1M'
         assert 'aggregateRating' not in product and 'review' not in product
         faq = next(item for item in schemas if item.get('@type') == 'FAQPage')
+        assert faq['about']['@id'] == product['@id']
         visible = re.findall(r'<details class="faq-item">(.*?)</details><!-- End Faq item-->', source, re.S)
         assert len(visible) == len(faq['mainEntity']) == 16
         for item, entry in zip(visible, faq['mainEntity']):
@@ -246,7 +263,36 @@ for route, page in parsed.items():
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{*}loc')]
 assert set(urls) == {ORIGIN + route for route in PAGES} and len(urls) == len(PAGES)
-assert 'Sitemap: https://postiqo.io/sitemap.xml' in (ROOT / 'robots.txt').read_text()
+robots = RobotFileParser()
+robots.parse((ROOT / 'robots.txt').read_text(encoding='utf-8').splitlines())
+assert robots.site_maps() == [ORIGIN + '/sitemap.xml']
+guide = (ROOT / 'llms.txt').read_text(encoding='utf-8')
+assert guide.startswith('# Postiqo\n\n> ')
+links = re.findall(r'\]\(([^)]+)\)', guide)
+markdown = {path + 'index.md' for path in PRODUCTS}
+assert all(ORIGIN + path in links for path in (*PRODUCTS, *markdown, PUBLISHER + '#pricing', '/try/', '/demo/'))
+for link in links:
+    url = urlsplit(link)
+    assert url.scheme == 'https' and url.netloc == 'postiqo.io' and not url.query, link
+    assert url.path in PAGES or url.path in markdown, f'llms.txt: unexpected destination {link}'
+    if url.fragment:
+        assert url.fragment in {attrs.get('id') for _, attrs in parsed[url.path].elements}, link
+for agent in ('*', 'Googlebot', 'bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'):
+    for url in [*urls, *links, ORIGIN + '/llms.txt', ORIGIN + '/sitemap.xml']:
+        assert robots.can_fetch(agent, url), f'{agent} blocked from {url}'
+
+# Match the guide to the published rate tiers, examples and website quotes.
+offers = products[PUBLISHER]['offers']
+standard, volume = [item['price'].removesuffix('.00') for item in offers]
+minimum = offers[1]['eligibleQuantity']['minValue']
+assert f"1-{offers[0]['eligibleQuantity']['maxValue']} accounts, each costs C${standard}" in guide
+assert f"{minimum}+ accounts, every account costs C${volume}" in guide
+assert '2+ active Publisher accounts' in guide and '7-day trial' in guide
+expected = prices(' '.join(item['description'] for item in offers))
+for route in (WEBSITE, LOCAL_PAGES):
+    expected.update(prices(products[route]['description']))
+assert prices(guide) == expected, 'llms.txt pricing differs from product pages'
+print('PASS crawler access and llms.txt links, pricing, trial and product summaries')
 for filename in ('starter-page.html', 'service-details.html'):
     assert 'noindex' in (ROOT / filename).read_text(encoding='utf-8')
 for image_path in social_images:

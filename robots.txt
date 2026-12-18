@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Product details and pricing are available at https://postiqo.io/llms.txt
 Sitemap: https://postiqo.io/sitemap.xml

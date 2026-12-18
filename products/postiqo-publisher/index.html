@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Facebook Marketplace Auto Poster for Dealers | Postiqo Publisher</title>
-<meta name="description" content="Facebook Marketplace automation for C$129/account/month. Craigslist and Digital Cards with 2+ accounts. Volume pricing: C$119/account/month with 5+.">
+<meta name="description" content="Automate Facebook Marketplace car listings for C$129 per account/month, or C$119 each with 5+ accounts. Get Craigslist and Digital Cards with 2+ accounts.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#0d83fd">
 <link rel="canonical" href="https://postiqo.io/products/postiqo-publisher/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://postiqo.io/products/postiqo-publisher/">
 <meta property="og:title" content="Facebook Marketplace Auto Poster for Dealers | Postiqo Publisher">
-<meta property="og:description" content="Facebook Marketplace automation for C$129/account/month. Craigslist and Digital Cards with 2+ accounts. Volume pricing: C$119/account/month with 5+.">
+<meta property="og:description" content="Automate Facebook Marketplace car listings for C$129 per account/month, or C$119 each with 5+ accounts. Get Craigslist and Digital Cards with 2+ accounts.">
 <meta property="og:image" content="https://postiqo.io/public/og-publisher.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Postiqo Publisher - automate car listings and get back to selling">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Facebook Marketplace Auto Poster for Dealers | Postiqo Publisher">
-<meta name="twitter:description" content="Facebook Marketplace automation for C$129/account/month. Craigslist and Digital Cards with 2+ accounts. Volume pricing: C$119/account/month with 5+.">
+<meta name="twitter:description" content="Automate Facebook Marketplace car listings for C$129 per account/month, or C$119 each with 5+ accounts. Get Craigslist and Digital Cards with 2+ accounts.">
 <meta name="twitter:image" content="https://postiqo.io/public/og-publisher.png?v=3">
 <meta name="twitter:image:alt" content="Postiqo Publisher - automate car listings and get back to selling">
     <!-- Postiqo icons -->
@@ -88,7 +88,7 @@
       "@id": "https://postiqo.io/products/postiqo-publisher/#webpage",
       "url": "https://postiqo.io/products/postiqo-publisher/",
       "name": "Facebook Marketplace Auto Poster for Dealers | Postiqo Publisher",
-      "description": "Facebook Marketplace automation for C$129/account/month. Craigslist and Digital Cards with 2+ accounts. Volume pricing: C$119/account/month with 5+.",
+      "description": "Automate Facebook Marketplace car listings for C$129 per account/month, or C$119 each with 5+ accounts. Get Craigslist and Digital Cards with 2+ accounts.",
       "inLanguage": "en-CA",
       "isPartOf": {
         "@id": "https://postiqo.io/#website"
@@ -133,8 +133,11 @@
       "name": "Postiqo Publisher",
       "url": "https://postiqo.io/products/postiqo-publisher/",
       "image": "https://postiqo.io/public/og-publisher.png?v=3",
-      "description": "Automate vehicle inventory on Facebook Marketplace. C$129 per account per month for 1-4 accounts. With 2+ accounts, Craigslist publishing and Postiqo Digital Cards are included at no extra cost. Volume pricing is C$119 per account per month for all accounts with 5+ accounts. Includes unlimited vehicle description templates with matching conditions and customizable vehicle price sheets with PDF export.",
+      "description": "Postiqo Publisher is a Windows app for car dealerships. It imports inventory, posts vehicles to Facebook Marketplace, updates prices and removes sold listings. Import and preview are free. A 7-day publishing trial starts at activation. Monthly pricing is C$129 per Facebook Marketplace account for 1-4 accounts or C$119 per account for all 5+ accounts. With 2+ accounts, Craigslist publishing and Postiqo Digital Cards are included at no extra cost.",
       "category": "Automotive dealership software",
+      "audience": {"@type": "BusinessAudience", "audienceType": "Car dealerships"},
+      "publisher": {"@id": "https://postiqo.io/#organization"},
+      "mainEntityOfPage": {"@id": "https://postiqo.io/products/postiqo-publisher/#webpage"},
       "brand": {
         "@id": "https://postiqo.io/#organization"
       },
@@ -142,6 +145,7 @@
         {
           "@type": "Offer",
           "name": "Postiqo Publisher - 1-4 accounts",
+          "seller": {"@id": "https://postiqo.io/#organization"},
           "description": "C$129 per Facebook Marketplace account per month for 1-4 Publisher accounts. Craigslist publishing and Postiqo Digital Cards are included at no extra cost with 2+ accounts. Two accounts cost C$258 per month.",
           "url": "https://postiqo.io/products/postiqo-publisher/#pricing",
           "price": "129.00",
@@ -168,7 +172,8 @@
         {
           "@type": "Offer",
           "name": "Postiqo Publisher - 5+ accounts",
-          "description": "Volume pricing: C$119 per Facebook Marketplace account per month for every account with 5+ Publisher accounts. Craigslist publishing and Postiqo Digital Cards are included. Five accounts cost C$595 per month.",
+          "seller": {"@id": "https://postiqo.io/#organization"},
+          "description": "With 5+ Publisher accounts, every Facebook Marketplace account costs C$119 per month. Craigslist publishing and Postiqo Digital Cards are included. Five accounts cost C$595 per month.",
           "url": "https://postiqo.io/products/postiqo-publisher/#pricing",
           "price": "119.00",
           "priceCurrency": "CAD",
@@ -192,11 +197,16 @@
         }
       ],
       "operatingSystem": "Windows",
+      "softwareRequirements": "Scheduled tasks require Publisher to stay open on a computer connected to the internet.",
       "applicationCategory": "BusinessApplication",
-      "softwareHelp": {
-        "@type": "WebPage",
-        "url": "https://postiqo.io/try/"
-      },
+      "softwareHelp": [
+        {"@type": "WebPage", "@id": "https://postiqo.io/try/#webpage", "url": "https://postiqo.io/try/"},
+        {"@type": "CollectionPage", "@id": "https://postiqo.io/products/postiqo-publisher/docs/#webpage", "url": "https://postiqo.io/products/postiqo-publisher/docs/"}
+      ],
+      "subjectOf": [
+        {"@id": "https://postiqo.io/products/postiqo-publisher/#faq-schema"},
+        {"@id": "https://postiqo.io/products/postiqo-publisher/terms/#webpage", "url": "https://postiqo.io/products/postiqo-publisher/terms/"}
+      ],
       "downloadUrl": "https://postiqo.io/download/",
       "screenshot": "https://postiqo.io/assets/img/software/screenshot-1.png",
       "featureList": [
@@ -207,6 +217,7 @@
         "Eligible listing renewals",
         "Sold vehicle listing removal",
         "Facebook group sharing",
+        "AI-generated vehicle descriptions and Facebook group captions",
         "Unlimited vehicle description templates with optional matching conditions",
         "Custom DOCX price sheet templates and batch PDF export for up to 200 vehicles"
       ],
@@ -223,6 +234,9 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": "https://postiqo.io/products/postiqo-publisher/#faq-schema",
+    "url": "https://postiqo.io/products/postiqo-publisher/#faq",
+    "about": {"@id": "https://postiqo.io/products/postiqo-publisher/#product"},
+    "isPartOf": {"@id": "https://postiqo.io/products/postiqo-publisher/#webpage"},
     "mainEntity": [
         {
             "@type": "Question",
