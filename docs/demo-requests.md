@@ -36,9 +36,16 @@ and therefore creates a new request ID. Success requires both an HTTP success
 status and `{ok:true}` from the existing demo endpoint, which responds after D1
 storage. Failures retain the entered details. A duplicate receipt is successful.
 
-Demo submission uses the existing `demo_request` Turnstile action and never
-calls the trial endpoint. The `/try/` instructions, download and activation flow
-remain unchanged; only shared navigation and demo links were updated there.
+Both demo forms use the `demo_request` Turnstile action and submit to
+`/v1/public/demo-requests`. The Publisher trial form on `/try/` uses
+`trial_request` and `/v1/public/trial-requests`. Its recovery link opens
+`/try/#website-trial-request` with the form expanded. Check that the link
+still targets the trial form when testing an origin rejection.
+
+All three forms use the same verification layout. Test the width available
+inside the form when checking the widget. Below 300 CSS pixels the compact
+widget should fit without horizontal scrolling. Wider fields use flexible
+sizing. The Photography estimate opens an email draft and uses neither API.
 
 ## Verification and HTTP 403
 

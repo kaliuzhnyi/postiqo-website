@@ -36,6 +36,16 @@ routine content update; the admin becomes the content source after cutover.
 slug reservations, HTML safety and indexing. `tests/runtime.test.mjs` runs the real
 Workers runtime with local D1 and named service RPC. No tests use remote storage.
 
+## Updating the shared navigation and sitemap
+
+When a product or free tool is added, deploy both website Workers from the
+same revision. The static site deployment alone leaves the previous blog
+navigation and sitemap in production. From this directory, run `pnpm test`
+and then `pnpm run deploy`. Check the links on `/blog/` and the public URLs
+in `/sitemap.xml`, including `/products/postiqo-photography/` and
+`/tools/car-listing-generator/`. This update requires no D1 migration or
+static article import.
+
 ## Production setup and rollback
 
 The initial cutover completed on October 5, 2026 (America/Toronto). The dedicated

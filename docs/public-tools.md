@@ -7,6 +7,11 @@ The public, English-language tools are available without an account:
   balance graph, cost breakdown, payment/year schedule and CSV download.
 - `/tools/vin-decoder/`: a vehicle specification lookup using the existing
   Cards VIN normalizer and NHTSA vPIC data source.
+- `/tools/car-listing-generator/` builds detailed and short listings in the
+  browser. A year, make and model are required to enable Copy. If clipboard
+  access fails, the draft is selected for manual copying. To check the
+  example, switch between formats and clear the form. Confirm the draft and
+  vehicle fields clear together.
 
 The calculator uses the pure, cent-based ledger in
 `assets/js/vehicle-finance.mjs`. Loan regular payments are regression-checked
@@ -67,7 +72,7 @@ Run `node scripts/generate-tools-pages.mjs` after changing the page content,
 shared Products shell or Cards tax presets. `--check` verifies generated files.
 The generator reads the preset declaration without importing the Cards build.
 Run `python scripts/generate-tools-social-images.py` with Pillow to recreate
-the three 1200 x 630 sharing cards. Static HTML contains all descriptive copy,
+the calculator and VIN sharing cards. Static HTML contains all descriptive copy,
 FAQs, canonical URLs, social metadata, breadcrumbs and WebApplication/ItemList
 structured data. The VIN results themselves are not indexable pages.
 
@@ -153,8 +158,9 @@ do not import static articles or run D1 migrations. The static build allowlist
 now includes `tools`. `assets.run_worker_first` routes only `/api/*` to the script;
 ordinary marketing assets continue to use Static Assets directly.
 
-After deployment, verify all three public URLs, the sitemap, a successful VIN
-POST, invalid VIN rejection and existing product/demo routes. Indexing and
+After deployment, open the catalog and all three tools. Verify the sitemap,
+a successful VIN lookup, invalid VIN rejection, a loan and lease calculation,
+the listing example and the existing product and demo routes. Indexing and
 search ranking remain up to the search engines.
 
 ## References
