@@ -30,8 +30,6 @@
 .tool-field label span { font-weight: 400; color: var(--product-muted); }
 .tool-field input,.tool-field select { width: 100%; min-width: 0; border: 1px solid #becfdd; border-radius: 9px; background: white; height: 48px; padding: 11px 13px; color: var(--product-ink); font-size: 16px; }
 .tool-field input[aria-invalid=true] { border-color: #b23236; background: #fff9f9; }
-.tools-page .tool-field input:focus, .tools-page .tool-field select:focus { outline: none; border-color: #7ab8f6; box-shadow: 0 0 0 2px #e9f4ff; }
-.tools-page .tool-field input[aria-invalid=true]:focus { border-color: #b23236; box-shadow: 0 0 0 2px #fff1f1; }
 .tool-input-wrap { position: relative; }
 .tool-input-wrap input { padding-right: 61px; }
 .tool-input-wrap > span { position: absolute; right: 14px; top: 14px; font-size: 12px; color: var(--product-muted); pointer-events: none; }
@@ -43,7 +41,6 @@
 .tool-frequency input { position: absolute; opacity: 0; }
 .tool-frequency > div span { display: block; padding: 11px 5px; font-size: 13px; font-weight: 600; text-align: center; border-radius: 8px; }
 .tool-frequency input:checked + span { background: white; color: var(--product-blue); box-shadow: 0 2px 7px #18354d12; }
-.tool-frequency input:focus-visible + span { outline: none; color: var(--product-blue); background: #f7fbff; box-shadow: 0 0 0 2px #e9f4ff; }
 .tool-help { font-size: 12px; color: var(--product-muted); line-height: 1.7; margin: 18px 0 0; }
 .tool-error { color: #912b32; background: #fff1f1; padding: 13px 16px; border-radius: 9px; font-size: 14px; line-height: 1.6; margin: 20px 0 0; }
 .loan-result { padding: 38px 34px; background: #edf5ff; display: flex; flex-direction: column; }
@@ -82,7 +79,6 @@
 .vin-inputs { display: grid; grid-template-columns: minmax(0,1fr) 180px auto; align-items: end; gap: 18px; }
 #vin-input { text-transform: uppercase; letter-spacing: 1.5px; font-family: ui-monospace,Consolas,monospace; }
 #vin-input::placeholder { text-transform: none; letter-spacing: 0; font-family: var(--default-font); font-size: 14px; }
-.vin-inputs .site-button { height: 48px; background: #08756b; border-color: #08756b; }
 .vin-inputs .site-button:disabled { opacity: .7; cursor: wait; }
 .vin-actions { display: flex; align-items: center; gap: 22px; margin-top: 12px; }
 #vin-count { font-size: 12px; color: var(--product-muted); margin-left: auto; }
@@ -106,3 +102,20 @@
 @media(max-width: 700px) { .tool-catalog,.loan-tool,.tool-explainer { grid-template-columns: 1fr; }.tool-card { padding: 26px; }.tool-explainer { gap: 25px; margin: 42px 0; }.loan-payment strong { font-size: 46px; }.tool-publisher { padding: 26px; margin-top: 45px; }.vin-tool,.vin-result { padding: 24px; }.vin-result-heading { flex-direction: column; gap: 8px; }.vin-inputs { grid-template-columns: 1fr; }.vin-year { max-width: 220px; }.tools-hero { padding-bottom: 25px; }.vin-actions { flex-wrap: wrap; gap: 12px 22px; }.tool-panel-heading { flex-wrap: wrap; } }
 @media(max-width: 380px) { .tool-fields { grid-template-columns: 1fr; }.loan-form,.loan-result,.vin-tool,.vin-result { padding: 21px; }.vin-specs { grid-template-columns: 1fr; }.tool-card .tool-free { float: none; display: block; }.tool-publisher > a { width: 100%; }.loan-payment strong { font-size: 39px; } }
 @media(prefers-reduced-motion: reduce) { .tool-card { transition: none; }.tool-card:hover { transform: none; } }
+
+.tools-hero {padding-top:122px;padding-bottom:18px}
+.tools-hero .product-breadcrumbs {margin-bottom:26px}
+.tools-hero .marketing-eyebrow {margin-bottom:12px}
+.tools-hero h1 {font-size:clamp(36px,4.5vw,55px);max-width:none; text-wrap:balance}
+.tools-hero .marketing-intro {margin-top:14px;max-width:760px}
+.tool-card {display:flex;flex-direction:column;align-items:start;padding:26px}
+.tool-card .tool-free {position:absolute;top:31px;right:24px;margin:0;font-size:13px}
+.tool-card-link {margin-top:auto;width:100%}
+.tool-card-listing {background:linear-gradient(145deg,#f6efff,white)}
+.tool-card-listing .product-icon {background:#ece1fa;color:#7043a5}
+.tool-card-listing .tool-card-link {color:#7043a5}
+.related-tools {display:flex;gap:12px 25px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.related-tools a {color:var(--product-blue);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:950px){.tool-catalog {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(max-width:949px){.tool-catalog {grid-template-columns:1fr}}
+@media(max-width:575px){.tools-hero {padding-top:112px}.tools-hero .marketing-intro {font-size:16px}.related-tools strong {width:100%}}

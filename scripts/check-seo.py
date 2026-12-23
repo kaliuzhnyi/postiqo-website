@@ -18,12 +18,14 @@ PUBLISHER_TERMS = PUBLISHER + 'terms/'
 CARDS = '/products/postiqo-cards/'
 WEBSITE = '/products/postiqo-website/'
 LOCAL_PAGES = '/products/postiqo-pages/'
-PRODUCTS = (PUBLISHER, CARDS, WEBSITE, LOCAL_PAGES)
+PHOTOGRAPHY = '/products/postiqo-photography/'
+PRODUCTS = (PUBLISHER, CARDS, WEBSITE, LOCAL_PAGES, PHOTOGRAPHY)
 DEMO = CARDS + 'demo/'
 PAGES = {
     '/': 'index.html',
     '/products/': 'products/index.html',
     '/tools/': 'tools/index.html',
+    '/tools/car-listing-generator/': 'tools/car-listing-generator/index.html',
     '/tools/car-payment-calculator/': 'tools/car-payment-calculator/index.html',
     '/tools/vin-decoder/': 'tools/vin-decoder/index.html',
     '/blog/': 'blog/index.html',
@@ -33,6 +35,7 @@ PAGES = {
     CARDS: 'products/postiqo-cards/index.html',
     WEBSITE: 'products/postiqo-website/index.html',
     LOCAL_PAGES: 'products/postiqo-pages/index.html',
+    PHOTOGRAPHY: 'products/postiqo-photography/index.html',
     '/demo/': 'demo/index.html',
     '/try/': 'try/index.html',
     '/download/': 'download/index.html',
@@ -112,7 +115,13 @@ for route, filename in PAGES.items():
         shared_links = {attrs.get('href') for tag, attrs in Page(shared).elements if tag == 'a'}
         assert '/blog/' in shared_links, f'{filename}: missing Blog & News {landmark}'
         assert '/tools/' in shared_links, f'{filename}: missing Free Tools {landmark}'
-        assert {PUBLISHER, CARDS, WEBSITE, LOCAL_PAGES} <= shared_links, f'{filename}: incomplete product {landmark}'
+        assert set(PRODUCTS) <= shared_links, f'{filename}: incomplete product {landmark}'
+    if route == '/try/':
+        guide = next(node for node in nodes if node.get('@type') == 'HowTo')
+        assert [item['url'] for item in guide['step']] == [ORIGIN + route + '#' + key for key in ('download', 'explore', 'request-trial')]
+        assert 'youtube' not in source.lower() and '<iframe' not in source
+        for label in ('Launch', 'Add from Facebook', 'Start instance', 'Welcome', 'Request a free trial', 'Request my 7-day trial'):
+            assert label in source.split('<main')[1], label
     if route.startswith('/blog/'):
         breadcrumb = next(node for node in nodes if node.get('@type') == 'BreadcrumbList')
         expected = ['/', '/blog/'] + ([route] if route != '/blog/' else [])
@@ -147,10 +156,13 @@ for route, filename in PAGES.items():
         items = [entry['item'] for entry in listing['itemListElement']]
         assert [item['url'] for item in items] == [ORIGIN + path for path in PRODUCTS]
         assert all(item['@id'] == item['url'] + '#product' and item['description'] for item in items)
-        assert [item['position'] for item in listing['itemListElement']] == [1, 2, 3, 4]
+        assert [item['position'] for item in listing['itemListElement']] == list(range(1, len(PRODUCTS) + 1))
         tiles = re.findall(r'<article class="product-tile [^"]+">(.*?)</article>', source, re.S)
-        assert len(tiles) == 4, f'{filename}: incomplete product catalog'
-        assert f'href="{LOCAL_PAGES}"' in tiles[-1] and 'C$899' in text(tiles[-1])
+        assert len(tiles) == len(PRODUCTS), f'{filename}: incomplete product catalog'
+        for target, tile in zip(PRODUCTS, tiles):
+            assert f'href="{target}"' in tile
+        assert 'C$899' in text(tiles[PRODUCTS.index(LOCAL_PAGES)])
+        assert all(price in text(tiles[PRODUCTS.index(PHOTOGRAPHY)]) for price in ('C$25', 'C$75', 'C$125'))
     if route in PRODUCTS:
         product = next(item for item in nodes if item.get('@id') == ORIGIN + route + '#product')
         products[route] = product
@@ -158,6 +170,16 @@ for route, filename in PAGES.items():
         assert product['mainEntityOfPage']['@id'] == webpage['@id']
         assert webpage['mainEntity']['@id'] == product['@id']
         assert product['audience']['audienceType']
+    if route == PHOTOGRAPHY:
+        assert product['@type'] == 'Service' and product['url'] == ORIGIN + PHOTOGRAPHY
+        assert product['areaServed'] == ['Simcoe County', 'Greater Toronto Area']
+        assert [offer['eligibleRegion'] for offer in product['offers']] == product['areaServed']
+        for offer, minimum in zip(product['offers'], (3, 5)):
+            assert offer['priceCurrency'] == 'CAD' and offer['price'] == '25.00'
+            assert offer['eligibleQuantity']['minValue'] == minimum
+            assert f'C${25 * minimum}' in text(source) and f'data-min="{minimum}"' in source
+            assert offer['url'] == ORIGIN + PHOTOGRAPHY + '#pricing'
+        assert 'mailto:support@postiqo.io' in source and 'id="pricing"' in source
     if route == LOCAL_PAGES:
         service = products[route]
         assert service['@type'] == 'Service' and service['url'] == ORIGIN + LOCAL_PAGES
@@ -267,6 +289,7 @@ robots = RobotFileParser()
 robots.parse((ROOT / 'robots.txt').read_text(encoding='utf-8').splitlines())
 assert robots.site_maps() == [ORIGIN + '/sitemap.xml']
 guide = (ROOT / 'llms.txt').read_text(encoding='utf-8')
+assert all(ORIGIN + path in guide for path in PAGES if path.startswith('/tools/'))
 assert guide.startswith('# Postiqo\n\n> ')
 links = re.findall(r'\]\(([^)]+)\)', guide)
 markdown = {path + 'index.md' for path in PRODUCTS}
@@ -277,7 +300,7 @@ for link in links:
     assert url.path in PAGES or url.path in markdown, f'llms.txt: unexpected destination {link}'
     if url.fragment:
         assert url.fragment in {attrs.get('id') for _, attrs in parsed[url.path].elements}, link
-for agent in ('*', 'Googlebot', 'bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'):
+for agent in ('*', 'Googlebot', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot'):
     for url in [*urls, *links, ORIGIN + '/llms.txt', ORIGIN + '/sitemap.xml']:
         assert robots.can_fetch(agent, url), f'{agent} blocked from {url}'
 
@@ -289,7 +312,7 @@ assert f"1-{offers[0]['eligibleQuantity']['maxValue']} accounts, each costs C${s
 assert f"{minimum}+ accounts, every account costs C${volume}" in guide
 assert '2+ active Publisher accounts' in guide and '7-day trial' in guide
 expected = prices(' '.join(item['description'] for item in offers))
-for route in (WEBSITE, LOCAL_PAGES):
+for route in (WEBSITE, LOCAL_PAGES, PHOTOGRAPHY):
     expected.update(prices(products[route]['description']))
 assert prices(guide) == expected, 'llms.txt pricing differs from product pages'
 print('PASS crawler access and llms.txt links, pricing, trial and product summaries')

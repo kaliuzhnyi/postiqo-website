@@ -1,0 +1,144 @@
+/* Dealership photography */
+.photo-hero {
+  padding: 134px 0 74px;
+  background: linear-gradient(128deg,#f2f8ff,#fbfdff 53%,#edf6ff);
+}
+.photo-hero .marketing-hero-grid {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  gap: 4%;
+}
+.photo-hero h1 {
+  font-size: clamp(38px,4.22vw,55px);
+  letter-spacing: -.043em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.photo-hero h1 span { display: block; }
+.photo-hero .marketing-intro { max-width: 485px; line-height: 1.65; }
+.photo-rate, .shoot-unit { display:flex; align-items:baseline; gap:9px; color:var(--product-muted); }
+.photo-rate { margin: 24px 0 0; }
+.photo-rate strong { font:900 38px/1.1 var(--heading-font); letter-spacing:-.04em; color:var(--product-ink); }
+.photo-lead .marketing-actions { margin-top:22px; }
+.photo-lead .marketing-note { display:flex; flex-wrap:wrap; gap:2px 16px; margin:15px 0 0; }
+.photo-lead .marketing-note span { display:inline-flex; align-items:center; gap:7px; }
+.photo-lead .marketing-note span::before { content:""; flex:0 0 5px; height:5px; background:var(--product-blue); border-radius:50%; }
+.shoot-gallery {
+  margin:0; padding:9px; background:white; border-radius:25px;
+  border:1px solid #d9e5f1; box-shadow:0 14px 42px -18px #183f7136;
+}
+.shoot-frame { position:relative; }
+.shoot-frame img { display:block; width:100%; height:auto; border-radius:17px; }
+.shoot-frame:has(button:not([hidden])) img { cursor:zoom-in; }
+.shoot-label, .shoot-enlarge {
+  position:absolute; display:inline-flex; align-items:center; justify-content:center;
+  background:rgba(16,38,56,.82); color:white; border:none;
+}
+.shoot-label { left:15px; top:15px; font-size:12px; gap:7px; border-radius:22px; padding:6px 13px; pointer-events:none; }
+.shoot-enlarge { bottom:14px; right:14px; border-radius:50%; width:42px; height:42px; }
+.shoot-enlarge[hidden] { display:none; }
+.shoot-enlarge:hover, .shoot-viewer button:hover { background:var(--product-blue); }
+.shoot-thumbs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:9px; margin-top:9px; }
+.shoot-thumbs a {
+  display:flex; align-items:center; gap:11px; padding:5px;
+  font:800 15px/1.3 var(--heading-font); color:var(--product-ink);
+  background:#f3f7fb; border:1px solid transparent; border-radius:13px;
+}
+.shoot-thumbs img { width:41%; height:auto; border-radius:8px; }
+.shoot-thumbs a:hover { background:#e8f2ff; }
+.shoot-thumbs [aria-current] { color:var(--product-blue); border-color:var(--product-blue); background:#edf6ff; }
+.shoot-viewer {
+  border:0; border-radius:18px; background:#0e2134; color:white;
+  width:fit-content; padding:0; max-width:95vw; max-height:95dvh;
+}
+.shoot-viewer::backdrop { background:rgba(8,25,44,.84); }
+.shoot-viewer img { display:block; max-width:95vw; width:auto; height:auto; max-height:calc(95dvh - 62px); }
+.shoot-viewer div { display:flex; align-items:center; justify-content:center; gap:10px; height:62px; padding:8px 55px 8px 8px; }
+.shoot-viewer button {
+  display:grid; place-items:center; width:40px; height:40px;
+  color:white; border-radius:50%; border:1px solid #49637a; background:#203a51;
+}
+.shoot-viewer [data-photo-close] { position:absolute; right:10px; }
+.shoot-viewer [aria-live] { min-width:116px; text-align:center; font-size:14px; }
+.shoot-features { margin-top:40px; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px; }
+.shoot-features i { font-size:26px; color:var(--product-blue); }
+.shoot-features h3 { margin:15px 0 10px; font-size:21px; letter-spacing:-.02em; font-weight:800; }
+.shoot-features p { margin:0; line-height:1.65; color:var(--product-muted); }
+.shoot-pricing { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8%; align-items:center; }
+.shoot-unit { margin:20px 0 26px; }
+.shoot-regions legend, .shoot-estimate label {
+  font:800 18px/1.45 var(--heading-font); color:var(--product-ink); float:none; margin-bottom:12px;
+}
+.shoot-regions label { display:block; position:relative; cursor:pointer; }
+.shoot-regions label + label { margin-top:12px; }
+.shoot-regions input { position:absolute; width:18px; height:18px; top:50%; left:18px; transform:translateY(-50%); accent-color:var(--product-blue); cursor:pointer; }
+.shoot-regions label > span {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 20px 14px 50px;
+  font:800 17px/1.35 var(--heading-font); background:white; border:1px solid #cddbe9; border-radius:13px;
+}
+.shoot-regions strong { white-space:nowrap; font-weight:850; }
+.shoot-regions input:checked + span { background:#edf6ff; border-color:var(--product-blue); color:#075cb4; }
+.shoot-regions small, .shoot-total small { display:block; margin-top:4px; color:var(--product-muted); font:500 14px/1.4 var(--default-font); }
+.shoot-estimate { min-width:0; border-radius:22px; padding:38px; border:1px solid #dce7f3; background:white; box-shadow:0 12px 34px #1b508310; }
+.shoot-counter { display:grid; grid-template-columns:48px minmax(0,1fr) 48px; gap:10px; }
+.shoot-counter button { border:0; border-radius:10px; background:#e6f1ff; color:#005db6; height:48px; font-size:23px; }
+.shoot-counter button:hover:not(:disabled) { background:#d5e9ff; }
+.shoot-counter button:disabled { opacity:.5; }
+.shoot-counter input {
+  appearance:textfield; border:1px solid var(--control-edge); border-radius:9px;
+  color:var(--product-ink); text-align:center; min-width:0; width:100%; font-weight:700;
+}
+.shoot-counter input::-webkit-inner-spin-button, .shoot-counter input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+#shoot-error { font-size:14px; color:var(--control-error); margin:12px 0 0; }
+.shoot-total {
+  margin:26px 0; padding-top:24px; border-top:1px solid var(--product-line);
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  font:800 17px/1.4 var(--heading-font);
+}
+.shoot-total output { font:900 36px/1.1 var(--heading-font); font-variant-numeric:tabular-nums; letter-spacing:-.04em; color:var(--product-blue); overflow-wrap:anywhere; }
+.shoot-estimate .site-button { width:100%; }
+.shoot-estimate [aria-disabled=true] { opacity:.55; pointer-events:none; }
+.shoot-estimate .marketing-note { margin:14px 0; }
+.shoot-call { font-size:15px; }
+.shoot-call a { color:var(--product-blue); font-weight:650; }
+@media(max-width:1050px) {
+  .shoot-estimate { padding:26px; }
+  .shoot-pricing { gap:4%; }
+  .shoot-thumbs a { gap:7px; font-size:14px; }
+  .shoot-features { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:900px) {
+  .photo-hero { padding:112px 0 50px; }
+  .photo-hero .marketing-hero-grid, .shoot-pricing { grid-template-columns:minmax(0,1fr); gap:32px; }
+  .photo-hero .marketing-container, .shoot-pricing, .shoot-includes .marketing-container { max-width:650px; }
+  .photo-hero .marketing-intro { max-width:600px; }
+  .photo-hero h1 { font-size:clamp(30px,8.35vw,51px); }
+  .photo-hero .marketing-eyebrow { margin-bottom:12px; }
+  .shoot-viewer div { font-size:13px; }
+}
+@media(max-width:540px) {
+  .photo-hero .marketing-intro { font-size:16px; }
+  .photo-lead .marketing-actions { gap:10px; }
+  .photo-lead .marketing-actions .site-button { padding-inline:11px; font-size:14px; }
+  .photo-rate { margin-top:18px; }
+  .shoot-thumbs { gap:6px; margin-top:6px; }
+  .shoot-thumbs a { flex-direction:column; padding:4px 4px 7px; gap:5px; font-size:13px; }
+  .shoot-thumbs img { width:100%; aspect-ratio:1.75; object-fit:cover; }
+  .shoot-features { grid-template-columns:1fr; margin-top:28px; gap:24px; }
+  .shoot-features div { position:relative; padding-left:45px; }
+  .shoot-features i { position:absolute; left:0; top:-5px; font-size:23px; }
+  .shoot-features h3 { margin:0 0 6px; font-size:20px; }
+  .shoot-features p { font-size:15px; }
+  .shoot-regions label > span { font-size:15px; padding:13px 12px 13px 40px; }
+  .shoot-regions input { left:12px; }
+  .shoot-estimate { padding:22px 18px; }
+  .shoot-total { margin:20px 0; padding-top:19px; }
+  .shoot-total output { font-size:30px; }
+}
+@media(max-width:360px) {
+  .photo-lead .marketing-actions .site-button { width:100%; }
+  .shoot-total { font-size:15px; }
+  .shoot-total output { font-size:27px; }
+}
+@media(forced-colors:active) {
+  .shoot-regions input:focus-visible + span, .shoot-thumbs [aria-current] { outline:2px solid Highlight; }
+}

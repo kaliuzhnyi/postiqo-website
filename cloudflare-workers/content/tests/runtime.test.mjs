@@ -14,6 +14,7 @@ test('real workerd isolates public reads from private named RPC and persists pub
  const get=path=>publicWorker.fetch('https://postiqo.io'+path,{redirect:'manual'});
  const call=async(operation,input={},actor='local@example.test')=>(await mf.dispatchFetch('http://local.test',{method:'POST',body:JSON.stringify({operation,input,actor})})).json();
  assert.equal((await call('list',{},'attacker@example.test')).status,403);
+ assert.match((await get('/blog/')).headers.get('Link'), /llms\.txt/);
  assert.equal((await get('/api/blog')).status,404);
  assert.equal((await publicWorker.fetch('https://postiqo.io/blog/',{method:'POST'})).status,405);
  assert.equal((await call('list')).total,6);

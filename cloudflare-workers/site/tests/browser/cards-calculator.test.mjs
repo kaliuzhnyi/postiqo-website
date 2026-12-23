@@ -215,7 +215,12 @@ test('Cards payment calculator works in the demo and follows live inventory', as
     assert.equal(await page.locator('[data-payment-amount]').evaluate(element => getComputedStyle(element).color),
       await page.locator('[data-price]').evaluate(element => getComputedStyle(element).color));
     await page.locator('#payment-down').click();
-    assert.equal(await page.locator('#payment-down').evaluate(element => getComputedStyle(element).outlineStyle), 'auto');
+    // The sample card uses the marketing site's visible focus ring instead of the UA outline.
+    assert.deepEqual(await page.locator('#payment-down').evaluate(async element => {
+      await Promise.all(element.getAnimations().map(animation => animation.finished));
+      const style = getComputedStyle(element);
+      return [document.activeElement === element, style.borderColor, style.boxShadow];
+    }), [true, 'rgb(115, 174, 234)', 'rgba(8, 104, 203, 0.24) 0px 0px 0px 4px']);
     assert.equal(await page.locator('.payment-input-prefix').evaluate(element => getComputedStyle(element).borderStyle), 'none');
     assert.ok(await page.locator('#payment-term').evaluate(element => parseFloat(getComputedStyle(element).paddingRight) >= 32));
     for (const width of [1280, 950, 768, 701, 540, 390, 320]) {

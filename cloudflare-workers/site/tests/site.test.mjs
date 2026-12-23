@@ -24,7 +24,13 @@ async function checkProductMarkdown(get, path, slug, html, links) {
   assert.ok(md.includes(product.description));
   for (const item of product.featureList ?? []) assert.ok(md.includes('- ' + item));
   assert.ok(md.includes(`](${canonical})`));
-  assert.ok(md.includes(`](https://postiqo.io/demo/?product=${slug})`));
+  if (slug === 'photography') {
+    assert.ok(md.includes('support@postiqo.io'));
+    assert.ok(!md.includes('?product=photography'));
+    for (const fee of ['C$25', 'C$75', 'C$125']) assert.ok(md.includes(fee));
+  } else {
+    assert.ok(md.includes(`](https://postiqo.io/demo/?product=${slug})`));
+  }
   assert.doesNotMatch(md, /<[^>]+>|undefined|the calculator above|Here are a few screenshots/);
   const faq = html.split('id="faq"')[1].split('</section>')[0];
   const questions = [...faq.matchAll(/<summary>(?:<h3>)?([^<]+)/g)].map(m => m[1].trim());
@@ -57,7 +63,7 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert.ok(ready, log);
-    for (const path of ['/', '/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/', '/demo/', '/products/', '/products/postiqo-publisher/', '/products/postiqo-publisher/docs/', '/products/postiqo-publisher/terms/', '/products/postiqo-cards/', '/products/postiqo-website/', '/products/postiqo-pages/', '/products/postiqo-cards/demo/', '/try/', '/download/']) {
+    for (const path of ['/', '/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/', '/tools/car-listing-generator/', '/demo/', '/products/', '/products/postiqo-publisher/', '/products/postiqo-publisher/docs/', '/products/postiqo-publisher/terms/', '/products/postiqo-cards/', '/products/postiqo-website/', '/products/postiqo-pages/', '/products/postiqo-photography/', '/products/postiqo-cards/demo/', '/try/', '/download/']) {
       const r = await get(path);
       assert.equal(r.status, 200, path);
       assert.match(r.headers.get('content-type'), /text\/html/);
@@ -65,13 +71,13 @@ test('Cloudflare serves public routes and assets without exposing sources or sta
       const source = await readFile(new URL(path.slice(1) + 'index.html', root), 'utf8');
       assert.equal(await r.text(), source, path);
       const slug = path.match(/^\/products\/postiqo-([a-z]+)\/$/)?.[1];
-      if (slug || path === '/' || path === '/products/') {
+      if (path !== '/products/postiqo-cards/demo/') {
         const links = r.headers.get('link');
         assert.match(links, /<\/llms\.txt>; rel="describedby"/);
         if (slug) await checkProductMarkdown(get, path, slug, source, links);
       }
     }
-    for (const path of ['/tools', '/tools/index.html', '/tools/car-payment-calculator', '/tools/vin-decoder/index.html', '/demo', '/demo/index.html', '/products', '/products/index.html', '/products/postiqo-publisher/terms', '/products/postiqo-publisher/terms/index.html', '/try', '/download/index.html']) {
+    for (const path of ['/tools', '/tools/index.html', '/tools/car-payment-calculator', '/tools/vin-decoder/index.html', '/tools/car-listing-generator/index.html', '/demo', '/demo/index.html', '/products', '/products/index.html', '/products/postiqo-publisher/terms', '/products/postiqo-publisher/terms/index.html', '/try', '/download/index.html']) {
       const r = await get(path + '?utm_source=check');
       assert.equal(r.status, 301, path);
       assert.match(r.headers.get('location'), /\/?\?utm_source=check$/);

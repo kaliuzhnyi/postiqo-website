@@ -40,7 +40,7 @@ Update it together with public offers and run `python ../../scripts/check-seo.py
 to check prices, links and crawler access. The wildcard rule in `robots.txt`
 allows search crawlers, including new ones.
 
-The build generates an `index.md` for each of the four products from its public
+The build generates an `index.md` for each product or service from its public
 description, features and FAQ. Edit the product HTML and JSON-LD at the source.
 HTTP Link headers point to the guide and Markdown versions. Each Markdown
 response names the HTML page as canonical. Keep only canonical pages in the

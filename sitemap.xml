@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://postiqo.io/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/products/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/products/postiqo-publisher/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/products/postiqo-publisher/docs/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://postiqo.io/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/products/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-publisher/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-publisher/docs/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://postiqo.io/products/postiqo-publisher/terms/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://postiqo.io/products/postiqo-cards/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/try/</loc><lastmod>2026-10-01</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-cards/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/try/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://postiqo.io/download/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://postiqo.io/products/postiqo-website/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/products/postiqo-pages/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://postiqo.io/blog/</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-website/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-pages/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/products/postiqo-photography/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/blog/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://postiqo.io/blog/canadas-motors-place-postiqo.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://postiqo.io/blog/canadian-auto-gallery-postiqo.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://postiqo.io/blog/vehicle-price-sheets-digital-qr-cards.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://postiqo.io/blog/wpb-motors-partner-spotlight.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://postiqo.io/blog/jesta-auto-sales-partner-spotlight.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://postiqo.io/blog/easy-ride-autos-partner-spotlight.html</loc><lastmod>2026-10-04</lastmod></url>
-  <url><loc>https://postiqo.io/demo/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://postiqo.io/tools/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://postiqo.io/tools/car-payment-calculator/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://postiqo.io/tools/vin-decoder/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://postiqo.io/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/tools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/tools/car-payment-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/tools/vin-decoder/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://postiqo.io/tools/car-listing-generator/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

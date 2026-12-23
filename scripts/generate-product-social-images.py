@@ -28,7 +28,6 @@ def panel(draw, x, y, name, detail, accent, height=128):
 
 variants = {
     'home': ('SOFTWARE FOR CAR DEALERSHIPS', ['Less admin.', 'More time', 'with buyers.'], 'Vehicle listings. QR cards. Websites for your business.', BLUE),
-    'products': ('MEET THE POSTIQO PRODUCTS', ['Your business.', 'More ways', 'to connect.'], 'Publisher / Digital Cards / Website / Pages', BLUE),
     'publisher': ('POSTIQO PUBLISHER', ['Automate car', 'listings. Get back', 'to selling.'], 'Craigslist + Digital Cards included with 2+ accounts', BLUE),
     'cards': ('POSTIQO CARDS', ['Print once.', 'Keep the', 'price current.'], 'Digital vehicle window stickers with QR codes', TEAL),
     'website': ('POSTIQO WEBSITE', ['Keep your DMS.', 'Upgrade your', 'website.'], 'Custom dealership websites. Connected to your inventory.', BLUE),
@@ -61,7 +60,7 @@ for slug, (eyebrow, lines, caption, accent) in variants.items():
         panel(draw, 797, 330, 'Postiqo Website', 'Your website, upgraded.', BLUE, height=90)
         panel(draw, 797, 430, 'Postiqo Pages', 'Your local business, online.', PURPLE, height=90)
     draw.line((65, 541, 1135, 541), fill='#d6e3ed', width=2)
-    suffix = f'/products/postiqo-{slug}/' if slug in ('website', 'pages') else '/products/' if slug == 'products' else ''
+    suffix = f'/products/postiqo-{slug}/' if slug in ('website', 'pages') else ''
     draw.text((65, 561), 'postiqo.io' + suffix, font=font(18, 650), fill=INK)
     if slug == 'cards':
         draw.text((520, 561), 'No additional Cards fees. Not sold separately.', font=font(18, 600), fill=MUTED)

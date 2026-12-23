@@ -1,4 +1,4 @@
-// Only the four public product pages have Markdown alternatives. Reuse the
+// Only the public product pages have Markdown alternatives. Reuse the
 // product description, feature list and FAQs so pricing stays in sync.
 export function productMarkdown(html, canonical, slug) {
   const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)]
@@ -12,9 +12,14 @@ export function productMarkdown(html, canonical, slug) {
   }
   const sections = [
     `# ${product.name}`,
-    `[Official product page](${canonical}) | [Pricing](${canonical}#pricing) | [Request a demo](https://postiqo.io/demo/?product=${slug})`,
+    slug === 'photography'
+      ? `[Photography service](${canonical}) | [Calculate pricing and request a shoot](${canonical}#pricing)`
+      : `[Official product page](${canonical}) | [Pricing](${canonical}#pricing) | [Request a demo](https://postiqo.io/demo/?product=${slug})`,
     product.description
   ];
+  if (slug === 'publisher') {
+    sections.push('[Download for Windows](https://postiqo.io/download/) | [Set up Publisher and request a trial in the app](https://postiqo.io/try/) | [Get help](https://postiqo.io/products/postiqo-publisher/docs/)');
+  }
   if (product.featureList?.length) {
     sections.push('## Features', product.featureList.map(item => '- ' + item).join('\n'));
   }

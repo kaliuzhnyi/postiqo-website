@@ -3,15 +3,16 @@
 ## Product pages
 
 - `/` introduces Postiqo with Publisher as the main starting point.
-- `/products/` gives Publisher, Digital Cards, Website and Pages one compact card each, with pricing and links to the full product pages.
+- `/products/` compares Publisher, Digital Cards, Website, Pages and Photography. A full-width service card follows the two pairs of software cards.
 - `/products/postiqo-publisher/` contains the full Publisher page, including the existing calculator, demos, templates, price sheets, pricing and FAQ.
 - `/products/postiqo-cards/` explains digital QR vehicle cards and the included access requirement.
 - `/products/postiqo-website/` presents custom dealership websites connected to an existing DMS or supported inventory source, starting at C$3,499 setup plus C$299/month.
 - `/products/postiqo-pages/` presents landing pages and simple local business websites from C$899, with free hosting and domain registration and renewal at cost, without markup or commission.
 - `/products/postiqo-cards/demo/` opens a fictional vehicle in the production card layout, with exterior/interior photos and working public Postiqo contacts.
-- `/demo/` requests a personalized demonstration of any Postiqo product. Product CTAs use `?product=publisher|cards|website|pages`. All products use the same demo flow; there is no separate quote mode.
+- `/demo/` supports software and website requests with `?product=publisher|cards|website|pages`.
+- `/products/postiqo-photography/` shows an example gallery using the Digital Cards demo vehicle. The visit estimate uses C$25 per vehicle and a minimum of 3 in Simcoe County or 5 in the GTA. The CTA opens an email draft to the support address. The dealership chooses whether to send it.
 
-The homepage and `/demo/` use one form template in `scripts/templates/demo-form.html` and the existing `assets/js/request-form.js` submission handler. Run `node scripts/generate-demo-forms.mjs` after editing the template, and use `--check` to verify generated pages. Product, name, email, business name and website are required; phone is optional. The selected product is written to the existing API's `message` field. No licensing backend, D1 schema, email configuration or admin changes are needed. The header has one highlighted Request a Demo button. Publisher retains Try It Yourself within the page and the `/try/` self-service flow remains separate. See [demo request checks and release notes](docs/demo-requests.md).
+The homepage and `/demo/` use one form template in `scripts/templates/demo-form.html` and the existing `assets/js/request-form.js` submission handler. Run `node scripts/generate-demo-forms.mjs` after editing the template, and use `--check` to verify generated pages. Product, name, email, business name and website are required; phone is optional. The selected product is written to the existing API's `message` field. No licensing backend, D1 schema, email configuration or admin changes are needed. The header has one highlighted Request a Demo button. Try Publisher opens the Windows setup guide at `/try/`. See [demo request checks and release notes](docs/demo-requests.md).
 
 Cards is included for a dealership with at least two active Publisher subscriptions, with no additional Cards fees or commissions. It is not sold separately. Public Publisher pricing is C$129 per account/month, or C$119 per account/month with at least five accounts. Two Publisher subscriptions cost C$258/month in total. Craigslist publishing is also included with 2+ accounts. Accounts 2-4 remain C$129 each; the C$119 rate applies to every account from 5 accounts. These public prices apply to new customers only. Existing customer billing is managed separately and is not changed by website pricing or the savings calculator.
 
@@ -41,7 +42,7 @@ The public marketing pages have unique titles, descriptions, canonical URLs, Ope
 
 The homepage and Products page describe the product family with ItemList, Organization, WebSite and WebPage/CollectionPage data. Individual products have their own entities and breadcrumbs. Publisher contains its pricing and existing FAQ structured data. Pricing is per account in CAD, and the five-account minimum is explicit. Cards describes its access conditions without a standalone free offer. Never invent ratings to satisfy a rich-result validator. When editing Publisher FAQ answers, update their JSON-LD equivalents as well. FAQ rich results are no longer supported by Google; the visible answers remain useful to visitors.
 
-Six distinct 1200 x 630 social previews live at `public/og-home.png`, `public/og-products.png`, `public/og-publisher.png`, `public/og-cards.png`, `public/og-website.png` and `public/og-pages.png`. Regenerate them with `python scripts/generate-product-social-images.py` (requires Pillow). This is an asset maintenance command, not a site build step.
+The home, Publisher, Cards, Website and Pages social previews are maintained with `scripts/generate-product-social-images.py`. The browser renderer below owns the catalog and Photography previews.
 
 The calculator in `assets/js/savings-calculator.js` shows only vehicle inventory and hourly staff cost by default, starting with 90 vehicles and C$20/hour. The collapsed assumptions contain posting (7 minutes), finding/removing an old ad (1 minute), group sharing (1 minute), a 7-day replacement cycle, and account count. These are editable estimates for a familiar routine using existing vehicle photos and details, not measured customer results. It models an ongoing 30-day month: inventory / cycle days x 30 x total task minutes / 60. The daily average is never rounded before calculating monthly hours. Postiqo costs include only the subscription, with the C$119 rate at five accounts. Account count affects the subscription without multiplying the inventory, and negative results remain visible. It sends no calculator inputs to a server. Pricing changes must be applied to the cards, schema, calculator, examples, and tests together.
 
@@ -49,7 +50,7 @@ Run `python scripts/check-seo.py` and `node --test tests/savings-calculator.test
 
 Website is a standalone managed service. Its Service JSON-LD describes the starting setup and recurring pricing without a misleading fixed-price Offer. Quote and demo CTAs reuse the homepage contact form, preserving Website intent in the existing message field. See [Website content, inquiry flow and reusable social copy](docs/website-product.md).
 
-Pages reuses the Website layouts in `assets/css/website.css`, with a scoped lilac and peach palette in `assets/css/pages.css`. Its Request a Demo CTA opens `/demo/?product=pages` and preserves `Postiqo Pages - Demo Request` in the supported message field. Its Service JSON-LD describes starting CAD pricing, free hosting and separate domain costs without a fixed-price Offer. The homepage and catalog use a two-column product grid for all four products.
+Pages reuses the Website layouts in `assets/css/website.css`, with a scoped lilac and peach palette in `assets/css/pages.css`. Its Request a Demo CTA opens `/demo/?product=pages` and preserves `Postiqo Pages - Demo Request` in the supported message field. Its Service JSON-LD describes starting CAD pricing, free hosting and separate domain costs without a fixed-price Offer.
 
 See [SEO and marketing handoff](docs/seo-marketing.md) for query intent, factual claims, publication checks, and suggested social copy.
 
@@ -71,7 +72,7 @@ The primary trial request lives in Postiqo Publisher. Customers first sign in to
 
 The collapsed website trial form is an optional fallback. It sends to `https://licensing.postiqo.io/v1/public/trial-requests`, which stores requests in the same Cloudflare D1 queue as the desktop and exposes them at `https://admin.postiqo.io/#trials`. Demo requests use `/v1/public/demo-requests`, are saved in `demo_requests` in the same database, and notify the administrator. The Demo section at `https://admin.postiqo.io/#demos` keeps all submitted contact fields and the message and can create a pending trial or license after the administrator supplies a Facebook account. The website does not assign a meeting time; the team contacts the customer to arrange one. Both forms use the shared handler in `assets/js/request-form.js` and Cloudflare Email Service. Formspree is no longer used.
 
-Demo requests include name, dealership, email, message, optional phone and optional dealership website. A stable `request_id` is reused when retrying the same details after a failed or uncertain response. New details or a confirmed successful request start a new ID. Cloudflare saves the lead before attempting email, so notification failures cannot lose a request. Deploy licensing migration 0004 and both Workers before publishing these assets.
+Demo requests include name, dealership, email, message, optional phone and a required dealership website. A stable `request_id` is reused when retrying the same details after a failed or uncertain response. New details or a confirmed successful request start a new ID. Cloudflare saves the lead before attempting email, so notification failures cannot lose a request. Deploy licensing migration 0004 and both Workers before publishing these assets.
 
 The six contact fields match the desktop form: name (120 characters), dealership (200), website (2048), email (254), phone (40), and optional message (5000). The website additionally asks for the Facebook account that the desktop supplies after login. Source is assigned by the server and displayed in the administration table and notification.
 
@@ -85,11 +86,15 @@ The setup guide opens for new instances, saves progress, and can be reopened fro
 
 Cloudflare Workers Static Assets publishes the public website from `master`. The repository remains on GitHub. See [hosting, deployment and analytics](cloudflare-workers/site/README.md). Publish onboarding copy that names new app controls only after the corresponding stable Windows installer is available.
 
-### Setup video
+### Publisher setup screenshots
 
-Step 2 of `/try/` includes the 9:54 English setup tutorial, covering instances, settings, login, and logs. Its responsive YouTube player uses the privacy-enhanced `youtube-nocookie.com` host, loads lazily, supports fullscreen, and requests English captions. The setup checklist and a direct YouTube link remain available alongside the video.
+The guide follows the Windows installer and the English Publisher interface. The default path is Launch, Add from Facebook, Start instance, then Welcome and Request a free trial. A separate expandable note covers previewing inventory without signing in. Keep the installer button and UI labels aligned with the desktop sources. Capture the three images in `assets/img/first-run/` with an example identity and no customer data. Check the button outlines at desktop and phone widths when recapturing them.
 
-The video ID is `RazuBwVoWag`. When replacing the tutorial, update both the iframe and the direct link in `try/index.html`, upload the English captions to YouTube, and update the duration if needed. Keep `referrerpolicy="strict-origin-when-cross-origin"` on the iframe so YouTube receives the website origin needed to identify the embedded player.
+## Free tools
+
+The calculator, VIN decoder and listing generator share the catalog at `/tools/`. Change the tool templates in `scripts/` and regenerate with `node scripts/generate-tools-pages.mjs`. The listing generator runs in the browser. Selecting CAD or USD and km or mi changes the labels only. No listing is submitted and no vehicle data is sent to a service.
+
+Run `node scripts/generate-social.mjs` from `cloudflare-workers/site` with the browser test dependencies installed to regenerate the products catalog, Photography, setup, download, demo, help, terms, tools catalog, listing generator and blog social previews. The original story covers apply only while the original headline and default social image are both unchanged. The site build links the guide at `/llms.txt` and generates Markdown versions of each product page from the same data as the public HTML. The content Worker adds the guide link on public blog pages. Check the site and content builds together. The editorial database remains the source of truth.
 
 ### Local preview
 

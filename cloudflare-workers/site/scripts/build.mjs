@@ -41,12 +41,14 @@ let headers = `/*
   X-Robots-Tag: noindex
 /llms.txt
   Content-Type: text/plain; charset=utf-8
-/
-  Link: ${guide}
-/products/
-  Link: ${guide}
 `;
-for (const slug of ['publisher', 'cards', 'website', 'pages']) {
+// Product responses below also advertise their own Markdown representation.
+for (const path of ['/', '/products/', '/try/', '/download/', '/demo/',
+  '/products/postiqo-publisher/docs/', '/products/postiqo-publisher/terms/',
+  '/tools/', '/tools/vin-decoder/', '/tools/car-payment-calculator/', '/tools/car-listing-generator/']) {
+  headers += path + '\n  Link: ' + guide + '\n';
+}
+for (const slug of ['publisher', 'cards', 'website', 'pages', 'photography']) {
   const path = `/products/postiqo-${slug}/`;
   const canonical = 'https://postiqo.io' + path;
   const directory = resolve(output, path.slice(1));

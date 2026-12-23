@@ -12,6 +12,7 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
   async function open(path, options = {}) {
     const page = await browser.newPage({viewport: options.viewport || {width: 1280, height: 1000}});
     const posts = [], errors = [];
+    const endpoint = path.startsWith('/try/') ? '/v1/public/trial-requests' : '/v1/public/demo-requests';
     const state = {status: 201, response: {ok: true}, token: 'local-test-token', ...options};
     page.on('pageerror', error => errors.push(error.message));
     // All network traffic is intercepted. No production leads, trial requests,
@@ -20,7 +21,7 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
       const request = route.request(), url = new URL(request.url());
       if (url.hostname === 'licensing.postiqo.io') {
         if (url.pathname.endsWith('/trial-config')) return route.fulfill({json: {ok: true, site_key: 'local-test-key'}});
-        assert.equal(url.pathname, '/v1/public/demo-requests');
+        assert.equal(url.pathname, endpoint);
         assert.equal(request.method(), 'POST');
         assert.equal(request.headers()['content-type'], 'application/json');
         posts.push(request.postDataJSON());
@@ -30,7 +31,15 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
       if (url.hostname === 'challenges.cloudflare.com') return route.fulfill({contentType: 'application/javascript', body: `
         window.testToken = ${JSON.stringify(state.token)};
         window.turnstile = {
-          render(element, options) { window.verificationOptions = options; options.callback(); return 'local-widget'; },
+          render(element, options) {
+            window.verificationOptions = options;
+            const widget = document.createElement('div');
+            widget.style.minWidth = options.size === 'compact' ? '150px' : '300px';
+            widget.style.height = options.size === 'compact' ? '140px' : '65px';
+            element.append(widget);
+            options.callback();
+            return 'local-widget';
+          },
           getResponse() { return window.testToken; },
           reset() { window.resetCount = (window.resetCount || 0) + 1; window.verificationOptions.callback(); }
         };`});
@@ -53,9 +62,78 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
     await page.locator('[name="website"]').fill('example.test');
   }
   async function submit(page) {
-    await page.locator('.demo-form button[type="submit"]').click();
-    await page.waitForFunction(() => !document.querySelector('.demo-form').hasAttribute('aria-busy'));
+    await page.locator('form[data-postiqo-request] button[type="submit"]').click();
+    await page.waitForFunction(() => !document.querySelector('form[data-postiqo-request]').hasAttribute('aria-busy'));
   }
+
+  await t.test('trial verifies on demand, validates the profile and phone, and preserves details on retry', async () => {
+    const {page, posts, state, errors} = await open('/try/', {status: 403, response: {ok: false, error: 'origin_rejected'}});
+    assert.equal(await page.locator('.try-verification').count(), 0);
+    await page.locator('#website-trial-request summary').click();
+    await page.waitForFunction(() => window.verificationOptions);
+    assert.equal(await page.evaluate(() => window.verificationOptions.action), 'trial_request');
+    await fill(page);
+    await page.locator('#trial-facebook').fill('facebook.com/me');
+    await submit(page);
+    for (const id of ['phone','facebook']) assert.equal(await page.locator('#trial-' + id).getAttribute('aria-invalid'), 'true');
+    assert.equal(posts.length, 0);
+    await page.locator('#trial-phone').fill('+1 705 555 0100');
+    const profile = 'https://www.facebook.com/profile.php?id=12345678901234567';
+    await page.locator('#trial-facebook').fill(profile);
+    await page.locator('#trial-message').fill('  Trial for my dealership  ');
+    await submit(page);
+    assert.equal(posts.length, 1);
+    assert.equal(posts[0].facebook_user_id, '12345678901234567');
+    assert.equal(posts[0].facebook_profile_url, profile);
+    assert.equal(posts[0].website, 'https://example.test/');
+    assert.equal(posts[0].message, 'Trial for my dealership');
+    assert.equal(posts[0].turnstile_token, 'local-test-token');
+    assert.equal(await page.locator('#trial-facebook').inputValue(), profile);
+    assert.match(await page.locator('.error-message').innerText(), /postiqo\.io\/try\/#website-trial-request/);
+    state.status = 201;
+    state.response = {ok:true};
+    await submit(page);
+    assert.equal(posts.length, 2);
+    assert.match(await page.locator('.sent-message').innerText(), /trial request has been sent/);
+    assert.equal(await page.locator('#trial-name').inputValue(), '');
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  await t.test('verification fits and fields, buttons and feedback match on all three forms', async () => {
+    for (const width of [320, 390, 1024]) {
+      let reference;
+      for (const path of ['/', '/demo/', '/try/']) {
+        const {page} = await open(path, {viewport: {width, height: 850}});
+        if (path === '/try/') await page.locator('#website-trial-request summary').click();
+        await page.waitForFunction(() => window.verificationOptions);
+        const [available, required] = await page.locator('.try-verification').evaluate(el => [el.clientWidth, el.scrollWidth]);
+        assert.ok(available >= required, path + ' needs ' + required + 'px in a ' + available + 'px container');
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        const styles = await page.locator('form[data-postiqo-request]').evaluate(form =>
+          ['[name=name]', 'button[type=submit]', '.sent-message', '.error-message'].map(selector => {
+            const s = getComputedStyle(form.querySelector(selector));
+            return [s.fontSize, s.borderRadius, s.minHeight, s.backgroundColor, s.borderColor];
+          }));
+        reference ??= styles;
+        assert.deepEqual(styles, reference, path + ' at ' + width);
+        await page.close();
+      }
+    }
+  });
+
+  await t.test('trial recovery link opens the form and a duplicate request displays the existing receipt', async () => {
+    const {page, posts} = await open('/try/#website-trial-request', {status: 200, response: {ok: true, duplicate: true}});
+    await page.locator('#trial-name').waitFor({state: 'visible', timeout: 3000});
+    await fill(page);
+    await page.locator('#trial-phone').fill('+1 705 555 0100');
+    await page.locator('#trial-facebook').fill('dealer.example');
+    await submit(page);
+    assert.equal(posts.length, 1);
+    assert.equal(posts[0].facebook_profile_url, 'https://www.facebook.com/dealer.example');
+    assert.match(await page.locator('.sent-message').innerText(), /already awaiting review/);
+    await page.close();
+  });
 
   for (const path of ['/', '/demo/']) {
     for (const [product, name] of Object.entries(names)) {
@@ -175,7 +253,7 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
   for (const product of Object.keys(names)) await t.test(`${product} demo CTA selects the right product`, async () => {
     const {page} = await open(`/products/postiqo-${product}/`);
     assert.equal(await page.locator('.site-header a[href*="/demo/"]').count(), 1);
-    assert.equal(await page.locator('.site-header a[href="/try/"]').count(), 0);
+    assert.equal(await page.locator('.site-header a[href="/try/"]').count(), 1);
     assert.equal(await page.locator('a[href*="request=quote"]').count(), 0);
     if (['website', 'pages'].includes(product)) {
       for (const group of await page.locator('main .marketing-actions').all()) {
@@ -191,18 +269,18 @@ test('demo forms, product CTAs, legacy links and trial isolation in a browser', 
     for (const path of ['/', '/products/', '/demo/', '/try/', '/download/', '/blog/']) {
       const {page} = await open(path);
       assert.equal(await page.locator('.site-header a[href*="/demo/"]').count(), 1, path);
-      assert.equal(await page.locator('.site-header a[href="/try/"]').count(), 0, path);
+      assert.equal(await page.locator('.site-header a[href="/try/"]').count(), 1, path);
       assert.equal((await page.locator('.site-header .site-button').innerText()).trim(), 'Request a Demo');
       if (path === '/') {
-        assert.equal(await page.locator('main a[href="/try/"]').count(), 0);
-        assert.equal(await page.locator('.pricing-actions a').count(), 1);
+        assert.equal(await page.locator('#hero a[href="/try/"]').count(), 1);
+        assert.equal(await page.locator('.pricing-actions a').count(), 2);
       }
       await page.close();
     }
   });
   await t.test('Publisher retains self-service and mobile forms fit at 360px', async () => {
     const {page} = await open('/products/postiqo-publisher/');
-    assert.equal((await page.locator('.hero-buttons a').first().innerText()).trim(), 'Request a Demo');
+    assert.equal((await page.locator('.hero-buttons a').first().innerText()).trim(), 'Try Publisher');
     await page.locator('.hero-buttons a[href="/try/"]').click();
     assert.match(await page.locator('main').innerText(), /7-day/);
     assert.ok(await page.locator('a[href="/download/"]').count());

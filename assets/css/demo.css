@@ -7,14 +7,13 @@
 .demo-card { background: white; border: 1px solid var(--product-line); border-radius: 20px; padding: 32px; box-shadow: 0 12px 36px #18354d08; }
 .demo-form label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 7px; }
 .demo-form label span { color: var(--product-muted); font-weight: 400; }
-.demo-form .form-control, .demo-form .form-select { min-height: 46px; font-size: 16px; border-color: #bacbd9; border-radius: 8px; }
+.demo-form .form-control, .demo-form .form-select { min-height: 48px; font-size: 16px; border-radius: var(--control-radius); }
 .demo-form .demo-field-help, .demo-form .demo-form-note { font-size: 13px; color: var(--product-muted); line-height: 1.6; }
 .demo-form .demo-field-help { margin: 8px 0 0; }
 .demo-website { padding: 16px; border: 1px solid var(--product-line); border-radius: 12px; }
 .demo-website-emphasis { background: #edf5ff; border-color: #a7caed; }
-.demo-form .demo-submit .site-button { width: 100%; min-height: 48px; }
+.demo-form .demo-submit .site-button { width: 100%; }
 .demo-submit > .demo-form-note { text-align: center; margin: 12px 0 0; }
-.demo-form .error-message, .demo-form .sent-message { border-radius: 8px; }
 .demo-contact { text-align: center; color: var(--product-muted); font-size: 14px; margin: 22px 0 0; }
 .demo-contact a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 575px) {
@@ -22,3 +21,28 @@
   .demo-card { padding: 20px 16px; }
   .demo-page .demo-section { padding-top: 132px; }
 }
+
+.demo-container {width:min(1120px,calc(100% - 40px)); display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:12px 6%; align-items:start}
+.demo-heading {text-align:left; padding-top:28px}
+.demo-heading :is(h1,h2) {font-size:clamp(38px,4.5vw,58px);letter-spacing:-.045em;line-height:1.07;max-width:425px; text-wrap:balance; font-weight:850}
+.demo-heading p {font-size:17px;line-height:1.65}
+.demo-plan {padding:0; list-style:none; display:grid; gap:22px; margin:34px 0}
+.demo-plan li {display:flex; gap:16px; color:var(--product-muted); line-height:1.6}
+.demo-plan strong {display:block; color:var(--product-ink)}
+.demo-plan i {display:grid;place-items:center; background:#e0eeff; color:var(--product-blue);border-radius:13px; flex:none; width:44px;height:44px;font-size:20px}
+.demo-heading .demo-alt {font-size:15px}
+.demo-alt a {text-underline-offset:3px; text-decoration:underline}
+.demo-contact {grid-column:2; margin:8px 0}
+.demo-form .demo-website {padding:0; border:0; background:none}
+.demo-page .demo-section {padding-top:132px;background:linear-gradient(145deg,#eff6ff,#fff)}
+.demo-page .demo-card {box-shadow:0 20px 60px #2c506c10}
+@media(max-width:900px){
+ .demo-container {display:flex;flex-direction:column;max-width:650px}
+ .demo-heading {padding:0;margin:0 0 14px}
+ .demo-plan {display:none}
+ .demo-heading p {font-size:16px;margin-top:12px}
+ .demo-heading :is(h1,h2) {max-width:none}
+ .demo-contact,.demo-card {width:100%}
+ .demo-page .demo-section {padding-top:116px}
+}
+@media(max-width:575px){.demo-container {width:calc(100% - 24px)} .demo-heading{padding:0 8px}}

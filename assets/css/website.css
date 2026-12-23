@@ -55,10 +55,8 @@
 .website-pricing-offer h3 { font-size: 27px; font-weight: 800; margin-bottom: 24px; }
 .website-price { color: var(--product-ink); margin: 0; }
 .website-price > span, .website-price small { display: block; font-size: 14px; color: var(--product-muted); }
-.website-price strong { font: 850 clamp(46px, 4.5vw, 62px)/1.2 var(--heading-font); letter-spacing: -2px; }
 .website-price small { margin-top: 5px; }
 .website-price-plus { color: var(--product-blue); font-size: 27px; margin: 10px 0; }
-.website-price-monthly strong { font-size: 43px; }
 .website-price-monthly > span { display: inline; }
 .website-pricing-offer .site-button { margin-top: 27px; }
 .website-pricing-inclusions { padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 27px; }
@@ -98,7 +96,6 @@
 @media (max-width: 575px) {
   .website-page .site-header-inner { gap: 8px; padding-inline: 12px; }
   .website-page .site-header .site-logo { font-size: 24px; }
-  .website-page .site-header .site-button { padding: 10px 12px; font-size: 12px; }
   .website-page .site-header .site-button > i { display: none; }
   .website-feature-grid, .website-audience, .website-pricing-offer, .website-pricing-inclusions { grid-template-columns: 1fr; }
   .website-price-monthly { padding-top: 19px; }

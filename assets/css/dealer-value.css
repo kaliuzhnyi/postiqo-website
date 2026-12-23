@@ -11,7 +11,7 @@
   transform: translateY(-180%);
 }
 .skip-link:focus { transform: translateY(0); }
-.index-page :is(a, button, input, summary):focus-visible {
+.index-page :is(a, button, summary):focus-visible {
   outline: 3px solid #174b7d;
   outline-offset: 4px;
 }
@@ -72,7 +72,7 @@
 .calculator-comparison dd strong { display: block; font: 800 clamp(1.7rem, 2.8vw, 2.4rem)/1.1 var(--heading-font); overflow-wrap: anywhere; }
 .calculator-comparison dd span { display: block; margin-top: 5px; color: #dcecfb; font-size: 0.875rem; }
 .calculator-comparison dd small { display: block; margin-top: 10px; color: #dcecfb; font-size: 0.875rem; line-height: 1.5; }
-.calculator-results .calculator-cta { display: block; margin-top: 24px; padding: 13px 20px; background: #fff; color: #123e68; border-radius: 50px; text-align: center; font-weight: 700; }
+.calculator-results .calculator-cta { margin-top: 24px; }
 .calculator-results .calculator-demo { display: block; padding: 12px 0 0; text-align: center; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .calculator-results a:focus-visible { outline-color: #fff; }
 .calculator-negative #calculator-value { color: #ffd6bf; }

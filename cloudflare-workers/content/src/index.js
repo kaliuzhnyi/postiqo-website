@@ -3,7 +3,12 @@ import { ContentError, listArticles, articleDetails, saveArticle, setPublication
 import { renderArticle,renderListing,renderSitemap,renderError,ORIGIN } from './render.js';
 
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY'};
-const response=(body,status=200,type='text/html; charset=utf-8')=>new Response(body,{status,headers:{...headers,'Content-Type':type,...(status!==200?{'X-Robots-Tag':'noindex'}:{})}});
+function response(body, status = 200, type = 'text/html; charset=utf-8') {
+  const metadata = { ...headers, 'Content-Type': type };
+  if (status !== 200) metadata['X-Robots-Tag'] = 'noindex';
+  else if (type.startsWith('text/html')) metadata.Link = '</llms.txt>; rel="describedby"; type="text/plain"';
+  return new Response(body, { status, headers: metadata });
+}
 // No administrative HTTP route exists on the public Worker. Only the existing
 // Access-protected admin Worker receives this named private service binding.
 export class WebsiteContentAdmin extends WorkerEntrypoint {

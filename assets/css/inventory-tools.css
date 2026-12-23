@@ -28,8 +28,6 @@
 .tool-benefits li { display: flex; gap: 12px; margin: 14px 0; color: #344c61; line-height: 1.6; }
 .tool-benefits i { flex: 0 0 auto; color: #188465; margin-top: 2px; }
 .tool-benefits strong { color: #203d55; }
-.tool-cta { display: inline-flex; align-items: center; gap: 12px; padding: 13px 22px; background: #0b69c6; border-radius: 50px; color: #fff; font-weight: 600; }
-.tool-cta:hover { background: #07529d; color: #fff; }
 .tool-cta:focus-visible, .hero-tool-links a:focus-visible { outline: 3px solid #0875cf; outline-offset: 5px; }
 .tool-copy .tool-note { font-size: 0.8125rem; margin: 14px 0 0; line-height: 1.55; color: #546b7c; }
 .tool-visual { margin: 0; min-width: 0; }

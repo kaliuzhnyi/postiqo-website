@@ -52,6 +52,7 @@
     const website = form.querySelector('[name="website"]');
     let sending = false;
     const isTrial = form.dataset.postiqoRequest === 'trial';
+    const requestUrl = isTrial ? 'https://postiqo.io/try/#website-trial-request' : 'https://postiqo.io/demo/';
     const product = !isTrial && form.querySelector('[name="product"]');
     const products = {
       publisher: {name: 'Postiqo Publisher', description: 'See how Publisher handles vehicle listings using your existing inventory.'},
@@ -98,7 +99,7 @@
       if (trialReady) return trialReady;
       trialReady = (async () => {
         const response = await fetch(form.dataset.trialConfig, {credentials:'omit', signal:AbortSignal.timeout(10000)});
-        if (response.status === 403) throw new Error(`Verification is unavailable on this address. Please open https://postiqo.io/${isTrial ? 'try' : 'demo'}/ or email support@postiqo.io.`);
+        if (response.status === 403) throw new Error(`Verification is unavailable on this address. Please open ${requestUrl} or email support@postiqo.io.`);
         const config = await response.json();
         if (!response.ok || config.ok !== true || typeof config.site_key !== 'string') throw new Error(unavailableMessage);
         if (!window.turnstile) await new Promise((resolve,reject) => {
@@ -121,7 +122,7 @@
         waitingForVerification();
         trialWidget = window.turnstile.render(challenge, {
           sitekey:config.site_key, action:isTrial ? 'trial_request' : 'demo_request',
-          size:!isTrial && challenge.clientWidth < 300 ? 'compact' : 'flexible',
+          size:challenge.clientWidth < 300 ? 'compact' : 'flexible',
           callback: () => verificationMessage('Verification complete. You can send your request.'),
           'error-callback': code => {
             verificationMessage(`Browser verification could not finish (code ${code}). Reload this page or try another browser. If this continues, contact support@postiqo.io.`);
@@ -138,6 +139,7 @@
       const details = form.closest('details');
       const initialize = () => {if (!details || details.open) prepareTrial().catch(failure => {error.textContent=failure.message;error.style.display='block';});};
       details?.addEventListener('toggle',initialize);
+      if (details && location.hash === '#' + details.id) details.open = true;
       initialize();
     }
 
@@ -243,7 +245,7 @@
             service_unavailable:'Our request service is temporarily unavailable. Your details are still here. Please try again shortly or email support@postiqo.io.',
             rate_limited:'Too many requests. Please wait a minute and try again.',
             validation_error:isTrial ? 'Check your contact details, website and Facebook account, then try again.' : 'Check your contact details and website, then try again.',
-            origin_rejected:'Please open https://postiqo.io/demo/ to send your request, or email support@postiqo.io. Your details are still here.',
+            origin_rejected:`Please open ${requestUrl} to send your request, or email support@postiqo.io. Your details are still here.`,
             website_trial_disabled:unavailableMessage,
             email_not_configured:unavailableMessage,
             request_conflict:'This request was already received with different details. Please reload the page before starting a new request.',

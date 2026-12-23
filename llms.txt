@@ -1,6 +1,6 @@
 # Postiqo
 
-> Postiqo helps car dealerships publish listings from their existing inventory, keep advertised prices current and take down ads when vehicles sell. It also builds websites for dealerships and local businesses.
+> Postiqo helps car dealerships publish listings from their existing inventory, keep advertised prices current and take down ads when vehicles sell. It also builds websites and provides on-site vehicle photography in Simcoe County and the Greater Toronto Area, Ontario.
 
 ## Postiqo Publisher
 
@@ -15,11 +15,13 @@ Publisher is a Windows app for car dealers. It imports vehicle details and photo
 
 Prices for new customers are in Canadian dollars (CAD) per Facebook Marketplace account per month. For 1-4 accounts, each costs C$129. With 5+ accounts, every account costs C$119. A dealership with 2+ active Publisher accounts gets Craigslist publishing and Postiqo Digital Cards at no extra charge. Two accounts cost C$258 per month in total. Five accounts cost C$595 per month. Setup is included and there is no long-term contract.
 
-Dealers can import inventory and preview listings for free without signing in to Facebook. To publish, sign in to Facebook in Publisher and request a free 7-day trial. The trial starts when Postiqo activates it.
+Dealers can import inventory and preview listings for free without signing in to Facebook. To publish, launch Postiqo Publisher on Windows. Select Add from Facebook, sign in and choose Start instance. In the app, open Welcome and select Request a free trial. Complete the form and select Request my 7-day trial. The trial starts when Postiqo activates it.
 
 - [Monthly prices, included features and account totals](https://postiqo.io/products/postiqo-publisher/#pricing)
 - [Download Publisher for Windows](https://postiqo.io/download/)
 - [Set up Publisher and request a trial](https://postiqo.io/try/)
+- [Create and start a Facebook instance](https://postiqo.io/try/#explore)
+- [Find Welcome in the Windows app and request a 7-day trial](https://postiqo.io/try/#request-trial)
 - [Facebook login and support guides](https://postiqo.io/products/postiqo-publisher/docs/)
 - [Subscription terms, billing and platform limits](https://postiqo.io/products/postiqo-publisher/terms/)
 
@@ -29,6 +31,13 @@ Dealers can import inventory and preview listings for free without signing in to
 - [Postiqo Website](https://postiqo.io/products/postiqo-website/) connects a custom dealership site to an existing dealer management system (DMS) or compatible inventory source. Setup starts at C$3,499 plus C$299 per month for managed service. Complex or custom integrations are quoted separately. Publisher is optional.
 - [Postiqo Pages](https://postiqo.io/products/postiqo-pages/) offers landing pages and simple local business websites for a one-time fee starting at C$899. Hosting is free. Domain registration and renewal are billed separately at cost.
 
+## Postiqo Photography
+
+[On-site dealership photography](https://postiqo.io/products/postiqo-photography/) costs C$25 CAD per prepared vehicle. A photographer comes to the dealership. The next day the dealer receives up to 30 photos per vehicle with colour correction, licence plates masked and backgrounds replaced on 5 of those photos. Minimum per visit is 3 vehicles (C$75) in Simcoe County or 5 vehicles (C$125) in the Greater Toronto Area (GTA), Ontario.
+
+- [Calculate a photo shoot and request a visit](https://postiqo.io/products/postiqo-photography/#pricing)
+- [Photography pricing, preparation and delivery in Markdown](https://postiqo.io/products/postiqo-photography/index.md)
+
 ## Product FAQs in Markdown
 
 - [Digital Cards access and inventory updates](https://postiqo.io/products/postiqo-cards/index.md)
@@ -37,8 +46,11 @@ Dealers can import inventory and preview listings for free without signing in to
 
 ## More from Postiqo
 
-- [Compare all four products and prices](https://postiqo.io/products/#pricing)
+- [Compare all products, services and prices](https://postiqo.io/products/#pricing)
 - [Request a personalized demo](https://postiqo.io/demo/)
-- [Free car payment calculator and VIN decoder](https://postiqo.io/tools/)
+- [Free tools for car buyers and sales teams](https://postiqo.io/tools/)
+- [Canadian car loan and lease payment calculator](https://postiqo.io/tools/car-payment-calculator/)
+- [VIN decoder for vehicle specifications](https://postiqo.io/tools/vin-decoder/)
+- [Free car listing generator for Facebook Marketplace](https://postiqo.io/tools/car-listing-generator/) creates short or detailed descriptions locally in the browser. It does not publish ads.
 - [Product articles and dealership stories](https://postiqo.io/blog/)
 - [Postiqo home and contact information](https://postiqo.io/)

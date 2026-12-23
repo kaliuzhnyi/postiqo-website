@@ -32,6 +32,7 @@
   // A pointer click can blur the summary before the link receives focus.
   // Close only after focus reaches another element, so the link stays clickable.
   document.addEventListener('focusin', event => {
+    if (products?.open && !products.contains(event.target)) products.open = false;
     if (!header?.contains(event.target)) {
       closeMenu();
       if (products) products.open = false;

@@ -12,9 +12,10 @@ test('dedicated database import preserves six bodies, images, URLs and both date
  const e=env(),articles=await publishedArticles(e);assert.equal(articles.length,6);
  for(const original of seed){const a=await publishedArticle(e,original.slug);for(const field of ['slug','title','summary','author','description','image_url','image_alt','body_html','editorial_date','date_published','date_modified'])assert.equal(a[field],original[field],field);const html=renderArticle(a);assert.ok(html.includes(a.body_html));assert.ok(html.includes('https://postiqo.io/blog/'+a.slug+'.html'));assert.ok(html.includes('"datePublished":"2026-10-04"'));}
  const listing=renderListing(articles);assert.equal((listing.match(/class="blog-card"/g)||[]).length,6);assert.equal(articles[0].slug,'vehicle-price-sheets-digital-qr-cards');
- assert.equal((renderSitemap(articles).match(/<loc>/g)||[]).length,21);
+ assert.equal((renderSitemap(articles).match(/<loc>/g)||[]).length,23);
+ assert.ok(renderSitemap(articles).includes('https://postiqo.io/products/postiqo-photography/'));
  assert.ok(renderSitemap(articles).includes('<loc>https://postiqo.io/products/postiqo-publisher/terms/</loc>'));
- for (const route of ['/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/']) assert.ok(renderSitemap(articles).includes('<loc>https://postiqo.io'+route+'</loc>'));
+ for (const route of ['/tools/', '/tools/car-payment-calculator/', '/tools/vin-decoder/', '/tools/car-listing-generator/']) assert.ok(renderSitemap(articles).includes('<loc>https://postiqo.io'+route+'</loc>'));
  assert.ok(renderListing(articles).includes('href="/tools/"'));
  assert.ok(renderSitemap(articles).includes('<loc>https://postiqo.io/products/postiqo-publisher/docs/</loc>'));
  assert.ok(renderSitemap(articles).includes('<loc>https://postiqo.io/demo/</loc>'));
@@ -51,4 +52,14 @@ test('incomplete drafts save but cannot publish; the one-time import never overw
  await saveArticle(e,{...seed[0],revision:0,title:'Admin edited title'},actor);
  e.CONTENT_DB.sqlite.exec(readFileSync(new URL('../migrations/0002_import_articles.sql',import.meta.url),'utf8'));
  assert.equal((await articleDetails(e,seed[0].id)).article.title,'Admin edited title');
+});
+
+test('original blog shares use individual covers and respect editor changes',()=>{
+  const article=seed[0], path='/public/og-blog-'+article.slug+'.png';
+  assert.ok(renderArticle(article).includes(path));
+  const custom='https://postiqo.io/public/og-cards.png';
+  const updated=renderArticle({...article,image_url:custom});
+  assert.ok(updated.includes(custom));
+  assert.ok(!updated.includes(path));
+  assert.ok(!renderArticle({...article,title:'An updated headline'}).includes(path));
 });

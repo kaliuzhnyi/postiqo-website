@@ -55,7 +55,8 @@ html = html.replaceAll(`https://cards.postiqo.io${route}`, origin + route);
 replaceOnce('content="noindex,nofollow"', 'content="noindex, follow"');
 // The gallery and calculator work locally; removing this hook skips inventory polling.
 replaceOnce(` data-vehicle-card data-endpoint="/api${route}"`, '');
-replaceOnce('</head>', `<meta property="og:description" content="${description}">
+replaceOnce('</head>', `<link rel="stylesheet" href="/assets/css/controls.css?v=2">
+<meta property="og:description" content="${description}">
 <meta property="og:site_name" content="Postiqo">
 <meta property="og:locale" content="en_CA">
 <meta property="og:image:alt" content="Illustrative silver Toyota RAV4 on the Postiqo Cards demo">

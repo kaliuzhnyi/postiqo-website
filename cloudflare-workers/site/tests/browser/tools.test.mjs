@@ -30,7 +30,7 @@ test('public tools work on desktop and mobile, with accessible results and recov
   await mkdir(artifacts, { recursive: true });
   await t.test('catalog links and loan inputs calculate and recover from errors', async () => {
     await page.goto('https://postiqo.io/tools/');
-    assert.equal(await page.locator('.tool-card').count(), 2);
+    assert.equal(await page.locator('.tool-card').count(), 3);
     await page.getByRole('link', { name: 'Car payment calculator', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#finance-payment').textContent.length > 0);
     await page.locator('#loan-form .finance-options summary').click();
@@ -81,7 +81,7 @@ test('public tools work on desktop and mobile, with accessible results and recov
     await page.getByRole('button', { name: 'Try an example VIN' }).click(); await page.locator('#vin-result').waitFor({ state: 'visible' });
   });
   await t.test('responsive pages and mobile navigation do not overflow', async () => {
-    for (const [slug, path] of [['catalog','/tools/'],['calculator','/tools/car-payment-calculator/'],['vin','/tools/vin-decoder/']]) {
+    for (const [slug, path] of [['catalog','/tools/'],['calculator','/tools/car-payment-calculator/'],['vin','/tools/vin-decoder/'],['listing','/tools/car-listing-generator/']]) {
       await page.goto('https://postiqo.io' + path);
       if (slug === 'vin') { await page.getByRole('button', { name: 'Try an example VIN' }).click(); await page.locator('#vin-result').waitFor({ state: 'visible' }); }
       for (const width of [1280, 900, 768, 390, 320]) {

@@ -6,7 +6,7 @@ const listing=await readFile(new URL('blog/index.html',root),'utf8');
 let head=listing.match(/<head>([\s\S]*?)<\/head>/)[1];
 head=head.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'').replace(/<title>[^<]*<\/title>/g,'').replace(/<meta (?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/g,'').replace(/<link rel="canonical"[^>]*>/g,'').trim();
 const shell={head,header:listing.match(/<header class="site-header"[\s\S]*?<\/header>/)[0],footer:listing.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)[0],hero:listing.match(/<section class="catalog-hero blog-hero">[\s\S]*?<\/section>/)[0]};
-shell.previewCss=(await Promise.all(['assets/vendor/bootstrap/css/bootstrap.min.css','assets/css/main.css','assets/css/products.css','assets/css/blog.css'].map(file=>readFile(new URL(file,root),'utf8')))).join('\n').replace(/<\/style/gi,'<\\/style');
+shell.previewCss=(await Promise.all(['assets/vendor/bootstrap/css/bootstrap.min.css','assets/css/main.css','assets/css/products.css','assets/css/blog.css','assets/css/controls.css'].map(file=>readFile(new URL(file,root),'utf8')))).join('\n').replace(/<\/style/gi,'<\\/style');
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
 shell.sitemap=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].filter(m=>!new URL(m[1]).pathname.startsWith('/blog/')).map(m=>({loc:m[1],lastmod:m[2]||null}));
 await mkdir(new URL('generated/',folder),{recursive:true});

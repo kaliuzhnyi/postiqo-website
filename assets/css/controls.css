@@ -1,0 +1,238 @@
+/* Keep this after page styles, including on the standalone sample vehicle card. */
+:root {
+  --control-blue: #0868cb;
+  --control-hover: #0555aa;
+  --control-ink: #18354d;
+  --control-edge: #bacbd9;
+  --control-radius: 9px;
+  /* Bootstrap's 0.25rem focus ring, tinted with Postiqo blue. */
+  --control-focus-edge: #73aeea;
+  --control-ring: 0 0 0 .25rem rgba(8,104,203,.24);
+  --control-error: #b42336;
+  --control-error-ring: 0 0 0 .25rem rgba(180,35,54,.20);
+  --control-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23365068' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Keep the existing padding for unit prefixes, number steppers and suffixes. */
+body :is(input:not([type=hidden],[type=radio],[type=checkbox],[type=range]), textarea, select):not([aria-invalid=true],.is-invalid) {
+  border-color: var(--control-edge);
+}
+body :is(input:not([type=hidden],[type=radio],[type=checkbox],[type=range]), textarea, select) {
+  font-size: 16px;
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+body :is(input:not([type=radio],[type=checkbox],[type=range]), textarea, select):is([aria-invalid=true],.is-invalid) {
+  border-color: var(--control-error);
+}
+body :is(input, textarea, select):not([type=radio],[type=checkbox],[type=range]):focus,
+body #draft-copy:focus,
+body .team-adjust input:focus {
+  border-color: var(--control-focus-edge);
+  outline: 0;
+  box-shadow: var(--control-ring);
+}
+body :is(input,textarea,select):is([aria-invalid=true],.is-invalid):focus {
+  border-color: var(--control-error);
+  box-shadow: var(--control-error-ring);
+}
+body .team-adjust input {
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+}
+body .team-adjust input:not([aria-invalid=true]):not(:focus) { border-color: transparent; }
+
+/* Shared request status for the homepage, demo and trial forms. */
+form[data-postiqo-request] :is(.error-message,.sent-message,.loading) {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 110px;
+}
+form[data-postiqo-request] .error-message {
+  border-color: #edc7cd;
+  background: #fff3f5;
+  color: #922235;
+}
+form[data-postiqo-request] .sent-message {
+  border-color: #b6ded1;
+  background: #effaf6;
+  color: #205e4b;
+}
+form[data-postiqo-request] .try-verification + [role=status] {
+  color: var(--product-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Reserve space for one centred chevron, independently of OS and font. */
+body :is(.demo-form,.builder-fields,.tool-field,.payment-field) select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: var(--control-arrow);
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px 12px;
+  cursor: pointer;
+}
+.payment-select::after { content: none; }
+.builder-units { grid-template-columns: minmax(0,1fr) 86px; }
+.builder-units label { min-width: 0; }
+.builder-units input, .builder-units select { height: 46px; }
+.builder-units input { border-radius: var(--control-radius) 0 0 var(--control-radius); }
+.builder-units select {
+  width: calc(100% + 1px);
+  margin-left: -1px;
+  padding-left: 11px;
+  border-radius: 0 var(--control-radius) var(--control-radius) 0;
+  background-color: #f2f7fc;
+}
+.builder-units label:focus-within { position: relative; z-index: 1; }
+
+/* Primary and secondary actions share the same type and shape. Keep text
+   links, segmented choices and icon-only buttons distinct from actions. */
+:is(.site-button,.tool-cta,.calculator-cta,.download-button,.button-primary,.button-secondary) {
+  --action-fill: var(--control-blue);
+  --action-edge: var(--control-blue);
+  --action-ink: white;
+  --action-hover: var(--control-hover);
+  --action-hover-ink: white;
+}
+:is(.site-button-outline,.button-secondary,.calculator-cta) {
+  --action-fill: white;
+  --action-edge: #c2d5e7;
+  --action-ink: var(--control-ink);
+  --action-hover: #eaf4ff;
+  --action-hover-ink: var(--control-hover);
+}
+body :is(main,.site-header,.calculator-results) :is(.site-button,.tool-cta,.calculator-cta,.download-button,.button-primary,.button-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid var(--action-edge);
+  border-radius: 11px;
+  color: var(--action-ink);
+  background: var(--action-fill);
+  font: 800 16px/1.35 "Nunito",system-ui,sans-serif;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  text-align: center;
+  transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s;
+}
+body :is(main,.site-header,.calculator-results) :is(.site-button,.tool-cta,.calculator-cta,.download-button,.button-primary,.button-secondary):hover:not(:disabled) {
+  background: var(--action-hover);
+  border-color: var(--control-hover);
+  color: var(--action-hover-ink);
+  box-shadow: 0 4px 12px rgba(22,77,139,.12);
+}
+body :is(main,.site-header,.calculator-results) :is(.site-button,.tool-cta,.calculator-cta,.download-button,.button-primary,.button-secondary):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #246ab3;
+}
+body .site-header .site-button { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+body .calculator-results .calculator-cta { width: 100%; }
+body main .site-button:disabled { opacity: .6; cursor: default; }
+body main .finance-section-heading .site-button { min-height:44px; font-size:14px; padding: 8px 14px; }
+
+/* Text actions such as Reset and Use example are secondary to the form action. */
+body :is(.tool-text-button,.payment-reset,.calculator-reset) {
+  border:0;
+  background:transparent;
+  min-height:36px;
+  padding:8px 0;
+  color:var(--control-blue);
+  font:700 14px/1.4 "Nunito",system-ui,sans-serif;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+body :is(.tool-text-button,.payment-reset,.calculator-reset):hover:not(:disabled) { color:var(--control-hover); }
+body :is(.tool-text-button,.payment-reset,.calculator-reset):disabled { color:#617385; cursor:default; }
+body :is(.tool-text-button,.payment-reset,.calculator-reset,.flow-replay,.site-menu-toggle,.help-toggle,.icon-button,.thumbnail):focus-visible,
+body :is(.team-adjust,.sample-controls,.finance-tabs,.finance-table-tabs,.term-shortcuts,.shoot-counter,.shoot-viewer,.shoot-frame) button:focus-visible {
+  outline:2px solid var(--control-blue);
+  outline-offset:2px;
+}
+body :is(.tool-frequency,.payment-options,.listing-format) input + span,
+body :is(.finance-tabs,.sample-controls) button {
+  border-radius:var(--control-radius);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-weight:800;
+  color:#465f78;
+}
+body :is(.tool-frequency,.payment-options,.listing-format) input:checked + span,
+body .finance-tabs button[aria-selected=true],
+body .sample-controls button[aria-pressed=true] {
+  background:white;
+  color:var(--control-blue);
+  box-shadow:0 2px 6px #18354d1a;
+}
+body :is(.tool-frequency,.payment-options,.listing-format,.shoot-regions) input:focus-visible + span,
+body .finance-inspector input[type=range]:focus-visible {
+  outline: 0;
+  box-shadow: var(--control-ring);
+  position: relative;
+  z-index: 1;
+}
+body main .finance-mobile-estimate .site-button {
+  min-height:42px;
+  font-size:13px;
+  padding:9px 12px;
+  gap:6px;
+}
+
+/* The headline amount has one typographic scale across products and services.
+   Small summaries, unit labels and additional rates have separate roles. */
+.plan-amount, .team-total strong, .product-price strong, .pricing .account-benefit .benefit-price {
+  font-family: "Nunito",system-ui,sans-serif;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: var(--control-ink);
+}
+.plan-amount, .team-total strong {
+  font-size: clamp(42px,4.25vw,60px);
+  white-space: nowrap;
+}
+.website-price-monthly .plan-amount { font-size: clamp(32px,3vw,42px); }
+.product-price strong { font-size: 26px; }
+.pricing .account-benefit .benefit-price { font-size: 30px; }
+.pricing .benefit-price span { letter-spacing: 0; font-family: var(--default-font); }
+.team-total strong { color: var(--control-blue); }
+@media(max-width:767px) {
+  body :is(main,.calculator-results) :is(.site-button,.tool-cta,.calculator-cta,.download-button,.button-primary,.button-secondary) {
+    font-size: 15px;
+    padding-inline: 15px;
+    min-height: 46px;
+  }
+  body .site-header .site-button {min-height:40px; padding: 9px 12px; font-size:13px}
+}
+@media(max-width:405px) {
+  body .site-header .site-button {font-size:12px; padding:9px 10px}
+  body main .marketing-actions .site-button, body main .dealer-intro .site-button,
+  body main .pub-hero .hero-buttons .site-button {padding-inline: 10px; font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body :is(input,textarea,select) {transition:none}
+}
+@media(forced-colors:active) {
+  body :is(input,textarea,select,button,a):focus-visible,
+  body :is(.tool-frequency,.payment-options,.listing-format,.shoot-regions) input:focus-visible + span {
+    outline: 2px solid Highlight !important;
+    outline-offset:2px;
+  }
+  body :is(.demo-form,.builder-fields,.tool-field,.payment-field) select {
+    appearance: auto;
+    background-image:none;
+    padding-right: 4px;
+  }
+}

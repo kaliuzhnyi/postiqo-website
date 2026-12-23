@@ -3,8 +3,6 @@
 .pages-page .marketing-hero { background: radial-gradient(ellipse at 85% 35%, #fbe9df 0, transparent 48%), linear-gradient(135deg, #f2edfc, #fff 80%); }
 .pages-page .marketing-hero h1 span { color: #7350b5; }
 .pages-page .marketing-section.tint { background: #f8f5fc; }
-.pages-page .site-button:hover { background: #5a3897; border-color: #5a3897; }
-.pages-page .site-button-outline:hover { background: #f0e9fb; color: #5a3897; border-color: #7350b5; }
 .pages-page .site-products > ul a:hover { background: #f4effb; }
 .pages-page :is(a, button, input, summary, select, textarea):focus-visible { outline-color: #7350b5; }
 .pages-page .product-icon { color: #7350b5; background: #ebe2fa; }
@@ -40,8 +38,6 @@
 .pages-domain-note + .pages-domain-note { margin-top: 14px; }
 .pages-page .marketing-cta { background: linear-gradient(115deg, #382949, #60406d); }
 .pages-page .marketing-cta p { color: #eadff2; }
-.pages-page .marketing-cta .site-button { background: white; border-color: white; color: #5a3897; }
-.pages-page .marketing-cta .site-button:hover { background: #f0e9fb; border-color: #f0e9fb; }
 @media (max-width: 575px) {
   .pages-page .website-browser-content { padding: 16px; }
   .pages-mock-hero { padding: 22px 16px; gap: 10px; }
